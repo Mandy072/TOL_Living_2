@@ -1,0 +1,87 @@
+/* Full-bleed cover hero for inner pages (header sits transparent over it) */
+
+/* ---------- Cover hero ---------- */
+.page-cover {
+  position: relative;
+  height: min(720px, 82svh);
+  min-height: 520px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--background);
+}
+
+.cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: cover-drift 24s ease-out both;
+}
+
+@keyframes cover-drift {
+  from { transform: scale(1.1); }
+  to   { transform: scale(1); }
+}
+
+.page-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, oklch(0.187 0.035 40.1 / 45%), transparent 30%),
+    oklch(0.187 0.035 40.1 / 32%);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 1000px;
+  padding: 100px 6% 40px;
+}
+
+.cover-eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.cover-content h1 {
+  font-size: clamp(54px, 8vw, 112px);
+  line-height: 1.05;
+  text-wrap: balance;
+  text-shadow: 0 4px 24px oklch(0.187 0.035 40.1 / 40%);
+}
+
+.cover-note {
+  font-family: var(--font-brand);
+  font-size: 34px;
+  line-height: 1.3;
+  margin-top: 20px;
+  text-shadow: 0 2px 14px oklch(0.187 0.035 40.1 / 50%);
+}
+
+.cover-credit {
+  position: absolute;
+  right: 6%;
+  bottom: 24px;
+  z-index: 1;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.cover-note-long {
+  font-size: 26px;
+  line-height: 1.5;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 700px) {
+  .cover-note { font-size: 27px; }
+  .cover-note-long { font-size: 22px; }
+}

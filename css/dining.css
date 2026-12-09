@@ -1,0 +1,208 @@
+/* Dining page: intro, arch moments, sitting picker, closing (cover.css and booking.css are shared) */
+
+/* ---------- Intro ---------- */
+.dn-intro {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 120px 6% 40px;
+  text-align: center;
+}
+
+.dn-intro h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.dn-intro p {
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--muted-foreground);
+}
+
+/* ---------- Three moments ---------- */
+.dn-moments {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 60px 6% 120px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.dn-moment:nth-child(2) {
+  margin-top: 60px;
+}
+
+.dn-arch {
+  aspect-ratio: 3 / 4;
+  border-radius: 300px 300px 0 0;
+  overflow: hidden;
+  margin-bottom: 24px;
+  background: var(--secondary);
+}
+
+.dn-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s ease;
+}
+
+.dn-moment:hover .dn-arch img {
+  transform: scale(1.05);
+}
+
+.dn-moment .eyebrow {
+  margin-bottom: 8px;
+}
+
+.dn-moment h3 {
+  font-family: var(--font-brand);
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.dn-moment p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted-foreground);
+}
+
+/* ---------- Sitting picker ---------- */
+.sit-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+
+.sit-tabs button {
+  padding: 8px 4px 12px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-brand);
+  font-size: 28px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sit-tabs button small {
+  display: block;
+  font-family: var(--font-correspondence);
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+
+.sit-tabs button[aria-pressed="true"] {
+  border-color: var(--postal);
+  color: var(--postal);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sit-tabs + .chips {
+  margin-top: 22px;
+}
+
+.chips button {
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 12px;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.chips button:hover:enabled {
+  background: var(--secondary);
+}
+
+.chips button:disabled {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.chips button[aria-pressed="true"] {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+}
+
+/* ---------- Closing ---------- */
+.dn-closing {
+  position: relative;
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+  padding: 100px 8%;
+  overflow: hidden;
+  text-align: center;
+  color: var(--background);
+}
+
+.dn-closing img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dn-closing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: oklch(0.187 0.035 40.1 / 50%);
+}
+
+.dn-closing-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+
+.dn-closing .eyebrow {
+  color: inherit;
+  opacity: 0.85;
+  margin-bottom: 18px;
+}
+
+.dn-closing h2 {
+  font-size: clamp(46px, 7vw, 88px);
+  line-height: 1.05;
+  margin-bottom: 36px;
+  text-wrap: balance;
+  text-shadow: 0 4px 24px oklch(0.187 0.035 40.1 / 40%);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .dn-intro { padding: 80px 6% 20px; }
+  .dn-moments { grid-template-columns: 1fr; padding: 40px 6% 80px; gap: 48px; }
+  .dn-moment:nth-child(2) { margin-top: 0; }
+  .dn-arch { aspect-ratio: 4 / 5; }
+  .dn-closing { min-height: 420px; padding: 80px 6%; }
+  .sit-tabs button { font-size: 24px; }
+}
+@media (max-width: 960px) {
+  .rv-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 20px; }
+  .rv-side { display: contents; }
+  .rv-steps { order: 0; }
+  #rv-error, .rv-side > .btn, #rv-status { order: 1; }
+  #rv-letter { order: 2; }
+}
+.rv-select { width: 100%; max-width: 260px; height: 48px; padding: 0 14px; border: 1px solid var(--border); border-radius: 0; background: var(--card); font: inherit; font-size: 14px; color: var(--foreground); cursor: pointer; }
+.rv-select:focus { outline: none; border-color: var(--foreground); }

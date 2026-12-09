@@ -1,0 +1,101 @@
+/* Breakpoints */
+
+/* ---------- Tablet / small laptop ---------- */
+@media (max-width: 800px) {
+  .site-header { height: 84px; padding: 0 6%; }
+  .header-brand .brand-script { font-size: 29px; }
+  .header-logo { width: 36px; height: 36px; }
+  .site-nav { gap: 22px; }
+  .site-nav a { font-size: 15px; }
+
+  :is(.home, .has-cover) .site-nav a { font-size: 19px; }
+  .brand-hero h1 { font-size: 110px; }
+  .hero-tagline { font-size: 32px; }
+  .about-section { padding-top: 80px; }
+
+  .about-letter { gap: 35px; padding: 0; }
+  .about-letter h2 { font-size: 23px; }
+
+  .experience-photo,
+  .experience-photo > img { min-height: 510px; height: 510px; }
+  .experience-postcard { width: 350px; padding: 26px; right: 22px; bottom: 24px; }
+  .experience-section.dining .experience-postcard { left: 22px; }
+
+  .booking-layout,
+  .contact-layout { grid-template-columns: 1fr; gap: 30px; }
+  .content-page { padding-top: 50px; }
+  .page-photo { height: 350px; }
+  .booking-letter { padding-top: 0; }
+
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 45px 40px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-brand h3 { font-size: 44px; }
+  .footer-bottom { flex-wrap: wrap; margin-top: 45px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 520px) {
+  .mobile-menu { display: inline-flex; }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 83px;
+    right: 0;
+    left: 0;
+    background: var(--background);
+    padding: 22px 6%;
+    z-index: 20;
+    border-bottom: 1px solid var(--border);
+    justify-content: space-between;
+  }
+  .site-nav.open { display: flex; }
+
+  :is(.home, .has-cover) .site-nav a { color: var(--foreground); text-shadow: none; font-size: 20px; }
+  :is(.home, .has-cover) .site-nav a::after { background: var(--postal); }
+  :is(.home, .has-cover) .site-header[data-state] .site-nav a { text-shadow: none; }
+  .brand-hero h1 { font-size: 84px; }
+  .hero-tagline { font-size: 26px; margin-top: 16px; }
+  .hero-eyebrow { font-size: 10px; }
+  .hero-wordmark { font-size: 21vw; white-space: normal; }
+  .hero-wordmark span { display: block; }
+  .hero-intro { gap: 20px; }
+  .btn { padding: 0 18px; gap: 17px; font-size: 12px; }
+  .cta-row { gap: 10px; }
+  .photo-caption { font-size: 9px; }
+
+  .about-section { padding-top: 60px; padding-bottom: 65px; }
+  .about-letter { grid-template-columns: 1fr; gap: 12px; padding-top: 0; }
+  .about-letter h2 { max-width: 100%; font-size: 23px; margin-bottom: 10px; }
+  .letter-copy p { font-size: 13px; }
+
+  .experience-section { padding-bottom: 65px; }
+  .experience-photo { min-height: auto; height: auto; padding-bottom: 0; }
+  .experience-photo > img { min-height: 0; height: 310px; }
+  .experience-postcard,
+  .experience-section.dining .experience-postcard {
+    position: relative;
+    right: auto;
+    left: auto;
+    bottom: auto;
+    width: calc(100% - 24px);
+    margin: -44px auto 0;
+    transform: rotate(0);
+    padding: 24px;
+  }
+  .experience-postcard h2 { font-size: 23px; }
+
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-brand h3 { font-size: 38px; }
+  .footer-bottom { font-size: 9px; line-height: 1.7; }
+
+  .page-intro h1 { font-size: 31px; }
+  .page-intro p { font-size: 13px; }
+  .page-photo { height: 300px; }
+  .booking-layout { margin-top: 40px; }
+  .booking-postcard { padding: 23px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-actions { align-items: flex-start; flex-direction: column; }
+  .form-note { max-width: none; }
+  .contact-layout { margin-top: 35px; }
+}

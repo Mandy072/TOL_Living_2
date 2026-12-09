@@ -1,0 +1,247 @@
+/* Phone "app mode": bottom tab bar, compact header, touch-sized controls.
+   Everything here is scoped to small screens; the desktop site is untouched. */
+
+.tabbar { display: none; }
+
+@media (max-width: 640px) {
+
+  /* ---------- Page transitions (Chrome / Safari 18+) ---------- */
+  @view-transition { navigation: auto; }
+  .tabbar { view-transition-name: tabbar; }
+
+  /* ---------- App-like basics ---------- */
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+
+  /* fade only: a transform on body would turn the fixed tab bar into a body-relative one */
+  @keyframes app-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  main { animation: app-in 0.35s ease both; }
+
+  .tabbar a, .btn, button { -webkit-touch-callout: none; touch-action: manipulation; }
+
+  /* ---------- Top bar: brand only, tabs do the navigating ---------- */
+  .mobile-menu,
+  .site-nav { display: none !important; }
+
+  .site-header {
+    height: calc(60px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 5% 0;
+  }
+  .header-brand .brand-script { font-size: 28px; }
+  .header-logo { width: 34px; height: 34px; }
+
+  /* ---------- Bottom tab bar ---------- */
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: color-mix(in oklch, var(--card) 92%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 28px oklch(0.187 0.035 40.1 / 8%);
+    transition: transform 0.25s ease;
+  }
+
+  .tabbar.is-hidden { transform: translateY(110%); }
+
+  .tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-height: 54px;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    border-radius: 14px;
+    transition: color 0.2s, transform 0.15s;
+  }
+
+  .tab svg { width: 24px; height: 24px; transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1); }
+
+  .tab span {
+    font-family: var(--font-brand);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .tab:active { transform: scale(0.92); }
+
+  .tab[aria-current="page"] { color: var(--postal); }
+  .tab[aria-current="page"] svg { transform: translateY(-1px) scale(1.1); }
+
+  /* the active tab gets a small postmark dot, like a stamp on a letter */
+  .tab[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    width: 26px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--postal);
+  }
+
+  /* ---------- Touch feedback ---------- */
+  .btn:active,
+  .chips button:active,
+  .sit-tabs button:active,
+  .cal-days button:active:enabled,
+  .link-btn:active {
+    transform: scale(0.97);
+  }
+  .btn, .chips button, .sit-tabs button, .cal-days button { transition-property: transform, background-color, color, border-color; }
+
+  .btn { min-height: 50px; }
+
+  /* 16px inputs stop iOS from zooming the page when a field is focused */
+  .form-field input,
+  .form-field textarea,
+  .form-field select { font-size: 16px; }
+  .form-field input,
+  .form-field select { min-height: 44px; }
+
+  .cal-days button { height: 44px; }
+  .cal-nav button { width: 44px; height: 44px; }
+  .chips button { padding: 12px 18px; }
+
+  /* ---------- Footer: tabs already carry the navigation ---------- */
+  .footer-top > div:nth-child(2) { display: none; }
+  .footer-top { gap: 32px; }
+  .footer-bottom { margin-top: 32px; }
+
+  /* ---------- Booking: sheet-like cards ---------- */
+  .step { border-radius: 16px; }
+  .letter { border-radius: 6px; }
+  .reserve { padding: 56px 4% 64px; }
+  .reserve-head h2 { font-size: 28px; }
+
+  /* swipe-style row for chips that would otherwise wrap into a block */
+  .chips { gap: 8px; }
+}
+
+/* Reduced motion: keep the layout, drop the movement */
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+  .tab svg, .tabbar { transition: none; }
+}
+/* tab bar only on phones/tablets */
+@media (min-width: 861px) {
+  .tabbar, .tab-more-sheet { display: none !important; }
+}
+@media (max-width: 860px) {
+  .tabbar {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    flex-wrap: nowrap !important;
+  }
+}
+.tabbar .tab { min-width: 0; padding-left: 2px; padding-right: 2px; }
+/* ===== Tab bar "More" ===== */
+.tabbar .tab-more { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+.tabbar .tab-more.is-active { color: #6b1d1d; }
+
+.tab-more-sheet {
+  position: fixed; right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 999;
+  min-width: 200px; padding: 8px;
+  background: #fdf6e6; border: 1px dashed rgba(138,47,47,.55); border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.25);
+}
+.tab-more-sheet[hidden] { display: none; }
+.tab-more-sheet .more-link {
+  display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 10px;
+  font-family: 'Caveat', cursive; font-size: 20px; color: #2a2218; text-decoration: none;
+}
+.tab-more-sheet .more-link:active,
+.tab-more-sheet .more-link[aria-current] { background: rgba(138,47,47,.09); color: #6b1d1d; }
+.tabbar .tab span { font-size: 12px; white-space: nowrap; }
+/* ===== Postcard buttons: stand out (all screen sizes) ===== */
+.stay-card .btn,
+.experience-section.dining .experience-postcard .btn {
+  background: #1f1a14;
+  color: #f8f1e0;
+  border-color: #1f1a14;
+  box-shadow: 0 4px 10px rgba(31,26,20,.35);
+}
+.stay-card .btn:hover,
+.experience-section.dining .experience-postcard .btn:hover {
+  background: #8a2f2f;
+  border-color: #8a2f2f;
+  color: #fdf6e6;
+}
+
+/* ===== Phone: Dining banner = same size as the two Stay banners ===== */
+@media (max-width: 860px) {
+  .experience-section.dining .experience-photo {
+    position: relative !important;
+    aspect-ratio: 4 / 3.3;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden;
+  }
+  .experience-section.dining .experience-photo > img {
+    position: absolute !important;
+    inset: 0;
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+  }
+
+  /* ----- Postcards (Stay A, Stay B, Dining): one shared small size -----
+     To resize ALL of them: change the width here and the font sizes below. */
+  .stay-card,
+  .experience-section.dining .experience-postcard {
+    position: absolute !important;
+    top: auto !important;
+    left: auto !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    margin: 0 !important;
+    width: min(38%, 150px) !important;
+    padding: 6px 8px 8px !important;
+    transform: rotate(-2deg) !important;
+    box-shadow: 0 6px 14px rgba(0,0,0,.25) !important;
+  }
+  .stay-card-head,
+  .experience-section.dining .experience-postcard .postcard-heading {
+    padding-bottom: 4px !important;
+    margin-bottom: 4px !important;
+  }
+  .stay-card-head,
+  .experience-section.dining .experience-postcard .postcard-heading span { font-size: 6px !important; }
+  .stay-stamp,
+  .experience-section.dining .experience-postcard .postage { width: 18px !important; height: 20px !important; padding: 2px !important; }
+  .experience-section.dining .experience-postcard .postage img { width: 12px !important; height: 12px !important; }
+  .stay-card h3,
+  .experience-section.dining .experience-postcard h2 { font-size: 10px !important; line-height: 1.25 !important; margin: 0 0 3px !important; }
+  .stay-card p,
+  .experience-section.dining .experience-postcard p { font-size: 8px !important; line-height: 1.4 !important; margin: 0 0 5px !important; }
+
+  /* min-height:0 is needed: the phone rule ".btn { min-height: 50px }" above was keeping these buttons tall */
+  .stay-card .btn,
+  .experience-section.dining .experience-postcard .btn {
+    height: 22px !important;
+    min-height: 0 !important;
+    padding: 0 8px !important;
+    gap: 6px !important;
+    font-size: 8px !important;
+  }
+  .stay-card .btn svg,
+  .experience-section.dining .experience-postcard .btn svg { width: 10px !important; height: 10px !important; }
+}

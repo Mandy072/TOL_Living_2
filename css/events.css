@@ -1,0 +1,30 @@
+/* Events page (cover.css and booking.css are shared) */
+.ev-section { max-width: var(--max-width); margin: auto; padding: 100px 6% 120px; }
+.ev-head { text-align: center; max-width: 620px; margin: 0 auto 56px; }
+.ev-head h2 { font-size: 27px; line-height: 1.5; font-weight: 400; margin-top: 14px; }
+
+.ev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; max-width: 880px; margin: auto; }
+
+.ev-card { background: var(--card); border: 1px solid var(--border); box-shadow: var(--paper-shadow); transition: transform .35s ease; }
+.ev-card:nth-child(1) { transform: rotate(-1deg); }
+.ev-card:nth-child(2) { transform: rotate(1deg); }
+.ev-card:hover { transform: rotate(0) translateY(-6px); }
+
+.ev-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.ev-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.ev-date { position: absolute; top: 14px; left: 14px; width: 62px; padding: 8px 0 7px; text-align: center; background: var(--card); border: 1px dashed var(--postal); color: var(--postal); }
+.ev-date strong { display: block; font-family: var(--font-brand); font-size: 30px; line-height: 1; font-weight: 400; }
+.ev-date span { display: block; margin-top: 3px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+
+.ev-body { padding: 22px 22px 26px; }
+.ev-eyebrow { margin: 0 0 8px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-foreground); }
+.ev-body h3 { margin: 0 0 10px; font-family: var(--font-brand); font-size: 28px; line-height: 1.2; font-weight: 400; }
+.ev-body p:not(.ev-eyebrow) { margin: 0 0 20px; font-size: 13px; line-height: 1.9; }
+.ev-body .btn { min-height: 0; height: 40px; padding: 0 22px; }
+
+@media (max-width: 760px) {
+  .ev-section { padding: 70px 6% 90px; }
+  .ev-grid { grid-template-columns: 1fr; gap: 32px; }
+  .ev-card:nth-child(n) { transform: none; }
+}

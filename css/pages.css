@@ -1,0 +1,344 @@
+/* Page-specific sections */
+
+/* ---------- Home ---------- */
+/* Scroll-driven hero: wordmark first, image opens from the centre as you scroll.
+   --r (reveal), --intro (wordmark opacity) and --t (title opacity) are set by js/hero-scroll.js.
+   Without JS the hero simply shows the finished state. */
+.brand-hero {
+  --r: 1;
+  --intro: 0;
+  --t: 1;
+  position: relative;
+}
+
+.js-hero .brand-hero {
+  height: 260vh;
+}
+
+.hero-stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--background);
+}
+
+.js-hero .hero-stage {
+  position: sticky;
+  top: 0;
+}
+
+.hero-intro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 0 4%;
+  color: var(--foreground);
+  text-align: center;
+  opacity: var(--intro);
+  transform: scale(calc(1 + (1 - var(--intro)) * 0.12));
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.hero-intro-logo {
+  width: 64px;
+  height: 64px;
+}
+
+.hero-wordmark {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  font-size: clamp(44px, 9vw, 150px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc((1 - var(--r)) * 50%));
+  will-change: clip-path;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1 + (1 - var(--r)) * 0.35));
+  will-change: transform;
+}
+
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, oklch(0.187 0.035 40.1 / 45%), transparent 30%),
+    oklch(0.187 0.035 40.1 / 30%);
+}
+
+.hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 6% 40px;
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 24px));
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.brand-hero h1 {
+  font-size: 150px;
+  line-height: 1.1;
+  margin: 0;
+  text-shadow: 0 4px 24px oklch(0.187 0.035 40.1 / 40%);
+}
+
+.hero-credit {
+  position: absolute;
+  right: 6%;
+  bottom: 24px;
+  z-index: 1;
+  font-size: 11px;
+  opacity: calc(var(--t) * 0.8);
+}
+
+.hero-tagline {
+  font-family: var(--font-brand);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-top: 22px;
+  text-shadow: 0 2px 14px oklch(0.187 0.035 40.1 / 50%);
+}
+
+.cta-row {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+
+.about-section {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 110px 6% 110px;
+}
+
+.about-letter {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 90px;
+  padding: 0 6%;
+}
+
+.about-letter h2 {
+  font-size: 26px;
+  line-height: 1.6;
+  font-weight: 400;
+  max-width: 330px;
+}
+
+.letter-copy p {
+  font-size: 14px;
+  line-height: 1.95;
+  margin-bottom: 20px;
+}
+
+.letter-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* Stay / Dining feature sections */
+.experience-section {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 0 6% 110px;
+}
+
+.experience-topline {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding: 21px 0 24px;
+  font-size: 12px;
+}
+
+.experience-photo {
+  position: relative;
+  min-height: 580px;
+}
+
+.experience-photo > img {
+  width: 100%;
+  height: 580px;
+  display: block;
+  object-fit: cover;
+}
+
+.experience-postcard {
+  position: absolute;
+  right: 36px;
+  bottom: 36px;
+  width: 410px;
+  background: var(--background);
+  padding: 34px;
+  box-shadow: var(--paper-shadow);
+  transform: rotate(2deg);
+}
+
+/* Dining postcard: right side, small, same tilt as the Stay postcards */
+.experience-section.dining .experience-postcard {
+  right: 24px;
+  bottom: 24px;
+  left: auto;
+  width: 240px;
+  padding: 16px 18px 18px;
+  transform: rotate(-2deg);
+}
+
+.experience-section.dining .experience-postcard .postcard-heading {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.experience-section.dining .experience-postcard .postcard-heading span {
+  font-size: 8px;
+}
+
+.experience-section.dining .experience-postcard .postage {
+  width: 30px;
+  height: 34px;
+}
+
+.experience-section.dining .experience-postcard .postage img {
+  width: 20px;
+  height: 20px;
+}
+
+.experience-section.dining .experience-postcard h2 {
+  font-size: 16px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.experience-section.dining .experience-postcard p {
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.experience-section.dining .experience-postcard .btn {
+  height: 30px;
+  padding: 0 14px;
+  gap: 10px;
+  font-size: 11px;
+}
+
+.experience-postcard h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.experience-section.dining .experience-postcard p {
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.experience-section.dining .experience-postcard .btn {
+  height: 38px;
+  padding: 0 18px;
+  gap: 14px;
+  font-size: 12px;
+}
+
+.experience-postcard h2 {
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.experience-postcard p {
+  line-height: 1.8;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+/* ---------- Stay / Dining / Contact ---------- */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 70px;
+  margin-top: 65px;
+  align-items: start;
+}
+
+.booking-letter {
+  padding-top: 30px;
+}
+
+.booking-letter h2 {
+  font-size: 25px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.booking-letter p {
+  line-height: 1.95;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 70px;
+  margin-top: 60px;
+}
+
+.contact-details {
+  border-top: 1px solid var(--border);
+  padding-top: 25px;
+}
+
+.contact-details p {
+  margin-bottom: 30px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.contact-details > p span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted-foreground);
+  margin-bottom: 8px;
+}
+
+/* Contact form letter: show the seal at resting opacity */
+.contact-layout .booking-postcard.letter {
+  overflow: visible;
+}
+
+.contact-layout .booking-postcard.letter .seal {
+  opacity: 0.55;
+  transform: scale(1) rotate(-14deg);
+}

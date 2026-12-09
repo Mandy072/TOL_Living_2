@@ -1,0 +1,20 @@
+/* Design tokens — TOL Living correspondence theme */
+:root {
+  --radius: 0.25rem;
+
+  --background: oklch(0.965 0.027 88.1);
+  --foreground: oklch(0.187 0.035 40.1);
+  --card: oklch(0.98 0.02 88.1);
+  --secondary: oklch(0.928 0.032 88);
+  --muted-foreground: oklch(0.39 0.019 231);
+  --border: oklch(0.187 0.035 40.1 / 20%);
+  --ring: oklch(0.36 0.11 25);
+  --postal: oklch(0.36 0.11 25);
+
+  --paper-shadow: 0 12px 35px oklch(0.187 0.035 40.1 / 9%);
+
+  --font-correspondence: "Special Elite", "Courier New", monospace;
+  --font-brand: "Caveat", cursive;
+
+  --max-width: 1440px;
+}
