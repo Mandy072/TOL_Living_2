@@ -13,8 +13,12 @@
 
   --paper-shadow: 0 12px 35px oklch(0.187 0.035 40.1 / 9%);
 
-  --font-correspondence: "Special Elite", "Courier New", monospace;
-  --font-brand: "Caveat", cursive;
+  /* normal website font, used everywhere except the home hero and Our Philosophy */
+  --font-correspondence: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand: var(--font-correspondence);
+  /* original letter fonts */
+  --font-letter: "Special Elite", "Courier New", monospace;
+  --font-script: "Caveat", cursive;
 
   --max-width: 1440px;
 }

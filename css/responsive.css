@@ -14,7 +14,7 @@
   .about-section { padding-top: 80px; }
 
   .about-letter { gap: 35px; padding: 0; }
-  .about-letter h2 { font-size: 23px; }
+  .about-letter h2 { font-size: 25px; }
 
   .experience-photo,
   .experience-photo > img { min-height: 510px; height: 510px; }
@@ -66,8 +66,8 @@
 
   .about-section { padding-top: 60px; padding-bottom: 65px; }
   .about-letter { grid-template-columns: 1fr; gap: 12px; padding-top: 0; }
-  .about-letter h2 { max-width: 100%; font-size: 23px; margin-bottom: 10px; }
-  .letter-copy p { font-size: 13px; }
+  .about-letter h2 { max-width: 100%; font-size: 25px; margin-bottom: 10px; }
+  .letter-copy p { font-size: 15px; }
 
   .experience-section { padding-bottom: 65px; }
   .experience-photo { min-height: auto; height: auto; padding-bottom: 0; }

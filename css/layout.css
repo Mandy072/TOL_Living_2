@@ -26,6 +26,7 @@
 }
 
 .header-brand .brand-script {
+  font-family: var(--font-script);
   font-size: 34px;
 }
 
@@ -116,7 +117,7 @@
 
 .footer-logo .brand-name {
   display: block;
-  font-family: var(--font-brand);
+  font-family: var(--font-script);
   font-size: 34px;
   line-height: 1;
 }
@@ -130,7 +131,7 @@
 
 .footer-brand h3 {
   font-family: var(--font-brand);
-  font-size: 54px;
+  font-size: 39px;
   font-weight: 400;
   line-height: 1.1;
   margin: 28px 0 24px;
@@ -144,7 +145,7 @@
 /* Middle + right columns: typewriter style */
 .footer-label {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   text-transform: uppercase;
   margin-bottom: 26px;
 }
@@ -153,7 +154,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px 24px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .footer-nav a:hover {
@@ -162,7 +163,7 @@
 }
 
 .footer-contact p {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 2;
   opacity: 0.75;
 }
@@ -183,6 +184,11 @@
   border-radius: 50%;
   opacity: 0.75;
   transition: opacity 0.2s, border-color 0.2s;
+}
+
+.social-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 .social-icon:hover {

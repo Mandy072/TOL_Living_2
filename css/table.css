@@ -1,0 +1,158 @@
+/* Dining: table reservation. Summary on the left, one step at a time on the right.
+   Site colours and font; the letter base styles come from booking.css. */
+.tb .reserve-head h2 { font-size: 32px; font-weight: 600; }
+
+.tb-box {
+  --tb-r: 14px;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  max-width: 960px;
+  margin: 36px auto 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--tb-r);
+  box-shadow: var(--paper-shadow);
+  overflow: hidden;
+}
+.tb-box [hidden] { display: none !important; }
+
+/* ----- summary panel ----- */
+.tb-side { display: flex; flex-direction: column; background: var(--foreground); color: var(--background); }
+.tb-side img { width: 100%; flex: 1; height: 0; min-height: 190px; object-fit: cover; }
+.tb-side dl { margin: 0; padding: 8px 24px 16px; }
+.tb-side dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px solid color-mix(in oklch, var(--background) 18%, transparent); }
+.tb-side dl div:last-child { border-bottom: 0; }
+.tb-side dt { font-size: 13px; opacity: .65; }
+.tb-side dd { margin: 0; font-size: 14px; font-weight: 500; text-align: right; }
+
+/* ----- steps ----- */
+.tb-main { display: flex; flex-direction: column; min-width: 0; min-height: 500px; padding: 24px 28px; }
+.tb-progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; list-style: none; margin: 0 0 22px; padding: 0; }
+.tb-progress li { border-top: 3px solid var(--border); padding-top: 8px; font-size: 12px; color: var(--muted-foreground); }
+.tb-progress li.done, .tb-progress li[aria-current] { border-color: var(--postal); }
+.tb-progress li[aria-current] { color: var(--foreground); font-weight: 600; }
+.tb-step h3 { margin: 0 0 16px; font-size: 22px; font-weight: 600; line-height: 1.3; outline: none; }
+.tb-note { margin-top: 12px; font-size: 13px; color: var(--muted-foreground); }
+.tb-note a { color: var(--postal); text-decoration: underline; text-underline-offset: 3px; }
+
+/* sittings: photo cards */
+.tb-sits { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tb-sit { position: relative; display: flex; cursor: pointer; }
+.tb-sit input { position: absolute; opacity: 0; }
+.tb-sit-card { display: flex; flex-direction: column; width: 100%; border: 2px solid var(--border); border-radius: var(--tb-r); overflow: hidden; transition: border-color .2s, transform .2s; }
+.tb-sit-card img { width: 100%; height: 150px; object-fit: cover; }
+.tb-sit-body { display: flex; flex-direction: column; gap: 4px; padding: 14px; }
+.tb-sit-body strong { font-size: 18px; font-weight: 600; }
+.tb-sit-body em { font-size: 13px; font-style: normal; color: var(--postal); }
+.tb-sit-body span { font-size: 13px; line-height: 1.55; color: var(--muted-foreground); }
+.tb-sit:hover .tb-sit-card { transform: translateY(-2px); }
+.tb-sit input:checked + .tb-sit-card { border-color: var(--postal); box-shadow: inset 0 0 0 1px var(--postal); }
+.tb-sit input:focus-visible + .tb-sit-card { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* calendar */
+.tb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.tb-head strong { font-size: 18px; font-weight: 600; }
+.tb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tb-head button, .tb-stepper button { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: transparent; font-size: 22px; line-height: 1; cursor: pointer; }
+.tb-head button:disabled, .tb-stepper button:disabled { opacity: .3; cursor: default; }
+.tb-head button:hover:enabled, .tb-stepper button:hover:enabled { background: var(--secondary); }
+.tb-week, .tb-days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.tb-week span { padding: 4px 0; font-size: 11px; text-transform: uppercase; color: var(--muted-foreground); }
+.tb-days { gap: 3px; }
+.tb-days button { height: 36px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: var(--secondary); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .15s, color .15s; }
+.tb-days button:hover:enabled { border-color: var(--foreground); }
+.tb-days button:disabled { background: transparent; font-weight: 400; opacity: .35; cursor: default; }
+.tb-days button[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
+.tb-guests { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 15px; font-weight: 500; }
+.tb-stepper { display: flex; align-items: center; gap: 6px; }
+.tb-stepper output { min-width: 44px; text-align: center; font-size: 20px; font-weight: 600; }
+
+/* details */
+.tb-line { margin: -8px 0 18px; font-size: 14px; color: var(--muted-foreground); }
+.tb-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; font-size: 14px; font-weight: 500; }
+.tb-field input { width: 100%; height: 52px; padding: 0 14px; border: 1px solid oklch(0.187 0.035 40.1 / 40%); border-radius: 10px; background: var(--background); font-size: 16px; font-weight: 400; }
+.tb-field input:focus { outline: 2px solid var(--postal); outline-offset: 0; border-color: var(--postal); }
+.tb-field input[aria-invalid="true"] { border-color: var(--postal); border-width: 2px; }
+.tb-field small { min-height: 18px; font-size: 12px; font-weight: 400; color: var(--postal); }
+
+/* letter */
+.tb .letter { transform: none; border-radius: 10px; padding: 14px 20px 20px; }
+.tb .letter-paper { font-size: 16px; line-height: 30px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, var(--border) 29px, var(--border) 30px); }
+.tb .letter-sign { margin-top: 30px !important; }
+.tb .seal { width: 74px; height: 74px; right: 16px; bottom: 16px; }
+
+.tb-error { margin-top: 12px; font-size: 13px; color: var(--postal); }
+.tb-actions { display: flex; gap: 10px; margin-top: auto; padding-top: 18px; }
+.tb-actions .btn { min-height: 48px; border-radius: 10px; justify-content: center; font-size: 14px; }
+.tb-actions [type="submit"] { flex: 1; }
+.tb-status { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--muted-foreground); }
+.tb-status:empty { display: none; }
+
+@media (min-width: 761px) {
+  .tb-line { display: none; }
+}
+@media (max-width: 760px) {
+  .tb-box { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .tb-side { display: none; }
+  .tb-main { min-height: 0; padding: 16px 14px; }
+  .tb-progress { margin-bottom: 16px; }
+  .tb-progress li { font-size: 11px; }
+  .tb-step h3 { font-size: 20px; }
+  .tb-sits { grid-template-columns: 1fr; gap: 10px; }
+  .tb-sit-card { flex-direction: row; }
+  .tb-sit-card img { width: 108px; height: auto; align-self: stretch; }
+  .tb-sit-body { padding: 12px; }
+  .tb-guests { margin-top: 12px; padding-top: 10px; }
+  .tb .letter { padding: 10px 14px 16px; }
+  .tb .letter-paper { font-size: 15px; }
+}
+
+
+.tb-sits { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+a.tb-sit { color: inherit; }
+a.tb-sit .tb-sit-card { border-style: dashed; }
+a.tb-sit:hover .tb-sit-card { border-color: var(--postal); }
+.tb-sit-body { flex: 1; }
+.tb-sit-card img { height: 130px; }
+.tb-sit-body b { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 600; color: var(--postal); }
+
+/* keep the day step inside one screen */
+.tb-guests { margin-top: 10px; padding-top: 8px; }
+.tb-guests .tb-note { display: block; margin-top: 2px; font-weight: 400; }
+.tb-actions { padding-top: 12px; }
+@media (max-width: 760px) {
+  .tb-progress { margin-bottom: 12px; }
+  .tb-main { padding-top: 12px; padding-bottom: 12px; }
+  .tb-sits { grid-template-columns: 1fr; gap: 8px; }
+  .tb-sit-body { padding: 8px 12px; gap: 2px; }
+  .tb-sit-body b { padding-top: 2px; }
+  .tb-sit-card img { height: auto; width: 96px; }
+  .tb-days button { height: 38px; }
+  .tb-actions .btn { min-height: 46px; }
+}
+
+/* amount payable */
+.tb-amount { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 6px 14px; border: 1px dashed var(--postal); border-radius: 10px; }
+.tb-amount span { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.tb-amount small { display: block; font-size: 12px; font-weight: 400; color: var(--muted-foreground); }
+.tb-amount strong { font-size: 22px; font-weight: 600; color: var(--postal); }
+.tb-side dl div { padding: 9px 0; }
+.tb .letter-sign { margin-top: 0 !important; }
+@media (min-width: 761px) {
+  .tb-days button { height: 31px; }
+  .tb-head { margin-bottom: 2px; }
+}
+
+/* details step: three fields */
+.tb-field { margin-bottom: 2px; gap: 4px; }
+.tb-field input { height: 46px; }
+.tb-line { margin-bottom: 12px; }
+
+/* left panel: fixed charges per person */
+.tb-side dl div { align-items: center; padding: 12px 0; }
+.tb-side dt { font-size: 15px; font-weight: 600; opacity: 1; }
+.tb-side dd { font-size: 18px; font-weight: 600; white-space: nowrap; }
+.tb-side small { display: block; font-size: 11px; font-weight: 400; opacity: .65; }
+.tb-side p { margin: 0; padding: 0 24px 16px; font-size: 11px; opacity: .65; }
+.tb-price { font-style: normal; }
+@media (min-width: 761px) { .tb-price { display: none; } }

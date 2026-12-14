@@ -56,7 +56,7 @@
 
 .lc-card p {
   font-family: var(--font-brand);
-  font-size: 27px;
+  font-size: 19px;
   line-height: 1.3;
 }
 
@@ -80,70 +80,4 @@
   .lc-cards { grid-template-columns: 1fr; gap: 28px; }
   .lc-card:nth-child(n) { transform: rotate(0); }
   .lc-card:nth-child(2) { transform: rotate(0.8deg); }
-}
-
-/* ---------- Adults / Children steppers ---------- */
-.sb-count { display: flex; flex-direction: column; gap: 8px; }
-.sb-stepper { display: flex; align-items: center; border: 1px solid var(--border); background: var(--card); }
-.sb-stepper button { width: 44px; height: 44px; border: 0; border-radius: 0; background: none; cursor: pointer; font-size: 20px; line-height: 1; color: var(--foreground); transition: background-color .2s; }
-.sb-stepper button:hover:not(:disabled) { background: var(--secondary); }
-.sb-stepper button:disabled { opacity: .3; cursor: default; }
-.sb-stepper output { flex: 1; text-align: center; font-family: var(--font-brand); font-size: 26px; line-height: 1; }
-
-.cal-months { display: block !important; max-width: 520px; margin-inline: auto; }
-.cal-months .cal-month { width: 100%; }
-/* ---------- Compact dates step ---------- */
-.reserve .step { padding: 22px 26px; }
-.reserve .step-title { margin-bottom: 12px; }
-
-.reserve .picked { padding-bottom: 12px; margin-bottom: 10px; }
-.reserve .picked strong { font-size: 24px; }
-
-.reserve .cal-nav { margin-bottom: 4px; }
-.reserve .cal-nav button { width: 30px; height: 30px; }
-
-.cal-months { max-width: 400px !important; }
-.cal-month h4 { margin: 0 0 4px; font-size: 22px; }
-.cal-week span { padding: 4px 0; font-size: 9px; }
-.cal-days { row-gap: 2px; }
-.cal-days button { height: 34px; font-size: 12px; }
-
-.reserve .link-btn { margin-top: 6px; font-size: 11px; }
-.picked { cursor: pointer; }
-.picked:hover strong { color: var(--postal); }
-.cal-pop[hidden] { display: none; }
-
-/* ---------- NEW: click-to-open cue + compact form ---------- */
-.reserve .step { padding: 18px 24px; }
-.reserve .step-title { margin-bottom: 10px; }
-
-.reserve .picked { position: relative; padding-bottom: 30px; margin-bottom: 8px; }
-.reserve .picked::after {
-  content: "Click to choose dates \25BE";
-  position: absolute; left: 0; right: 0; bottom: 8px; text-align: center;
-  font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground);
-}
-.reserve .picked[aria-expanded="true"]::after { content: "Close calendar \25B4"; }
-
-.reserve .form-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 20px; }
-.reserve .form-grid .form-field { grid-column: span 2; gap: 4px; font-size: 11px; }
-.reserve .form-grid .form-field.wide { grid-column: span 2; }
-.reserve .form-grid .form-field.sb-count { grid-column: span 3; }
-.reserve .form-grid input { min-height: 0; height: 32px; padding: 4px 0; font-size: 14px; }
-.sb-count { gap: 4px; }
-.sb-stepper button { width: 36px; height: 36px; font-size: 18px; }
-.sb-stepper output { font-size: 22px; }
-
-@media (max-width: 700px) {
-  .reserve .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reserve .form-grid .form-field,
-  .reserve .form-grid .form-field.wide { grid-column: span 2; }
-  .reserve .form-grid .form-field.sb-count { grid-column: span 1; }
-}
-@media (max-width: 700px) {
-  .reserve-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 20px; }
-  .reserve-side { display: contents; }
-  .reserve-steps { order: 0; }
-  #sb-error, .reserve-side > .btn, #sb-status { order: 1; }
-  #sb-letter { order: 2; }
 }

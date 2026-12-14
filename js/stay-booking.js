@@ -1,6 +1,5 @@
-/* Stay page: date-range calendar + live "letter" request.
-   Nothing is sent anywhere and no booking is made; the visitor can only seal a draft
-   and download it as a text file. */
+/* Stay page: four-step request in one box (villa, dates and guests, details, letter).
+   Nothing is sent anywhere and no booking is made. */
 (function () {
   "use strict";
 
@@ -8,16 +7,19 @@
   if (!form) return;
 
   var $ = function (id) { return document.getElementById(id); };
-  var IDLE = "Reservations are not open on this website yet. Nothing is sent or booked.";
+  var steps = form.querySelectorAll(".wiz-step");
+  var dots = form.querySelectorAll(".wiz-progress li");
+  var LAST = steps.length - 1;
+  var LIMITS = { adults: [1, 8], children: [0, 6] };
 
   var today = new Date();
   today.setHours(0, 0, 0, 0);
 
   var state = {
+    step: 0,
     month: new Date(today.getFullYear(), today.getMonth(), 1),
     from: null,
-    to: null,
-    sealed: false
+    to: null
   };
 
   /* ---------- helpers ---------- */
@@ -30,13 +32,30 @@
   function plural(n, one, many) {
     return n + " " + (n === 1 ? one : many);
   }
+  function rupees(n) {
+    return "\u20B9" + n.toLocaleString("en-IN");
+  }
   function nights() {
     return state.from && state.to ? Math.round((state.to - state.from) / 86400000) : 0;
   }
+  function property() {
+    return form.querySelector('input[name="property"]:checked');
+  }
+  function count(name) {
+    return Number(form.elements[name].value);
+  }
+  function countOk(name) {
+    var v = form.elements[name].value;
+    return v !== "" && count(name) >= LIMITS[name][0] && count(name) <= LIMITS[name][1];
+  }
   function guestsText() {
-    var a = Number(form.elements.adults.value);
-    var c = Number(form.elements.children.value);
-    return plural(a, "adult", "adults") + (c ? " and " + plural(c, "child", "children") : "");
+    var c = count("children");
+    return plural(count("adults"), "adult", "adults") + (c ? " and " + plural(c, "child", "children") : "");
+  }
+  function amount() {
+    var p = property().dataset;
+    if (!nights() || !countOk("adults") || !countOk("children")) return 0;
+    return nights() * Number(p.day);
   }
   function out(key, value) {
     form.querySelector('[data-out="' + key + '"]').textContent = value;
@@ -65,9 +84,8 @@
     } else {
       state.to = date;
     }
-    unseal();
+    clearError();
     update();
-    if (state.from && state.to) togglePop(false);   // closes once both dates are chosen
   }
 
   function buildMonth(offset) {
@@ -119,51 +137,88 @@
     var wrap = $("sb-months");
     wrap.textContent = "";
     wrap.appendChild(buildMonth(0));
+    $("sb-month").textContent = wrap.querySelector("h4").textContent;
 
     paint();
   }
 
   /* ---------- summary + letter ---------- */
   function update() {
+    var p = property().dataset;
+    $("sb-photo").src = p.img;
+    $("sb-photo").alt = p.name;
     $("sb-from").textContent = shortDate(state.from);
     $("sb-to").textContent = shortDate(state.to);
     $("sb-nights").textContent = plural(nights(), "night", "nights");
-    $("sb-hint").textContent = !state.from
-      ? "Choose your check-in date"
-      : !state.to
-        ? "Now choose your check-out date"
-        : "Your dates are set";
+    var total = amount();
+    $("sb-amount").textContent = total ? rupees(total) : "\u2014";
+    $("sb-breakdown").textContent = total
+      ? plural(nights(), "day", "days") + " \u00D7 " + rupees(Number(p.day)) + " per day"
+      : "Pick dates to see the amount.";
 
-    out("from", state.from ? longDate(state.from) : "a day to be chosen");
-    out("to", state.to ? longDate(state.to) : "a day to be chosen");
-    out("nights", nights() ? plural(nights(), "night", "nights") : "a few nights");
+    $("sb-recap-img").src = p.img;
+    $("sb-recap-name").textContent = p.name;
+    $("sb-recap-dates").textContent = shortDate(state.from) + " to " + shortDate(state.to) + " \u00B7 " + guestsText();
+    $("sb-recap-amount").textContent = rupees(total);
+
+    out("property", p.name);
+    out("from", state.from ? longDate(state.from) : "");
+    out("to", state.to ? longDate(state.to) : "");
+    out("nights", plural(nights(), "night", "nights"));
     out("guests", guestsText());
-    out("name", form.elements.name.value.trim() || "your name");
+    out("amount", rupees(total));
+    out("name", form.elements.name.value.trim());
+    out("phone", form.elements.phone.value);
+    out("email", form.elements.email.value.trim());
+    form.querySelector("[data-email]").hidden = !form.elements.email.value.trim();
 
     paint();
   }
 
-  function unseal() {
-    state.sealed = false;
-    $("sb-letter").classList.remove("sealed");
-    $("sb-download").hidden = true;
+  /* ---------- steps ---------- */
+  function problem(step) {
+    if (step === 1) {
+      if (!state.from) return "Please choose a check-in date.";
+      if (!state.to) return "Please choose a check-out date.";
+      if (!countOk("adults")) return "Adults must be between 1 and 8.";
+      if (!countOk("children")) return "Children must be between 0 and 6.";
+    }
+    if (step === 2) {
+      if (form.elements.name.value.trim().length < 2) return "Please enter your name.";
+      if (!/^\d{10}$/.test(form.elements.phone.value)) return "Please enter a 10-digit phone number.";
+      var email = form.elements.email.value.trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return "That email address does not look right.";
+    }
+    return "";
+  }
+  function clearError() {
     $("sb-error").hidden = true;
-    $("sb-status").textContent = IDLE;
   }
-  /* click the dates to open / close the calendar */
-  var pickedEl = $("sb-picked"), pop = $("sb-pop");
-  function togglePop(open) {
-    pop.hidden = !open;
-    pickedEl.setAttribute("aria-expanded", String(open));
+  function show(step, moveFocus) {
+    state.step = step;
+    steps.forEach(function (el, i) { el.hidden = i !== step; });
+    dots.forEach(function (el, i) {
+      el.classList.toggle("done", i < step);
+      if (i === step) el.setAttribute("aria-current", "step");
+      else el.removeAttribute("aria-current");
+    });
+    $("sb-back").hidden = step === 0;
+    $("sb-go").hidden = false;
+    $("sb-go").querySelector("span").textContent = step === LAST ? "Confirm & Send" : "Next";
+    $("sb-letter").classList.remove("sealed");
+    $("sb-status").textContent = "";
+    clearError();
+    update();
+
+    if (!moveFocus) return;
+    steps[step].querySelector(".wiz-title").focus({ preventScroll: true });
+    /* line the box up under the header so the whole step is on screen */
+    var header = document.querySelector(".site-header").offsetHeight;
+    var y = form.getBoundingClientRect().top + window.pageYOffset - header - 8;
+    if (window.__lenis) window.__lenis.scrollTo(y);
+    else window.scrollTo({ top: y, behavior: "smooth" });
   }
-  pickedEl.addEventListener("click", function () { togglePop(pop.hidden); });
-  pickedEl.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togglePop(pop.hidden); }
-  });
-    var phoneIn = form.elements.phone;
-  phoneIn.addEventListener("input", function () {
-    phoneIn.value = phoneIn.value.replace(/\D/g, "").slice(0, 10);
-  });
+
   /* ---------- events ---------- */
   $("sb-prev").addEventListener("click", function () {
     state.month.setMonth(state.month.getMonth() - 1);
@@ -174,106 +229,56 @@
     calendar();
   });
   $("sb-months").addEventListener("mouseleave", function () { paint(); });
-  $("sb-clear").addEventListener("click", function () {
-    state.from = null;
-    state.to = null;
-    unseal();
+  $("sb-back").addEventListener("click", function () { show(state.step - 1, true); });
+
+  form.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.name === "adults" || t.name === "children") t.value = t.value.replace(/\D/g, "");
+    if (t.name === "phone") t.value = t.value.replace(/\D/g, "").slice(0, 10);
+    clearError();
     update();
   });
-  form.addEventListener("input", function () { unseal(); update(); });
+  /* tapping a number box selects it, so typing replaces the value */
+  ["adults", "children"].forEach(function (n) {
+    form.elements[n].addEventListener("focus", function () { this.select(); });
+  });
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    unseal();
-    var f = form.elements;
-    var error = "";
-    if (!state.from) error = "Please choose a check-in date.";
-    else if (!state.to) error = "Please choose a check-out date.";
-    else if (f.name.value.trim().length < 2) error = "Please enter your name.";
-    else if (!/^\d{10}$/.test(f.phone.value)) error = "Please enter a 10-digit phone number.";
-    else if (f.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) error = "That email address does not look right.";
-
+    var error = problem(state.step);
     if (error) {
       $("sb-error").textContent = error;
       $("sb-error").hidden = false;
       return;
     }
-
-    state.sealed = true;
+    if (state.step < LAST) {
+      show(state.step + 1, true);
+      return;
+    }
     $("sb-letter").classList.add("sealed");
-    $("sb-download").hidden = false;
+    $("sb-go").hidden = true;
     $("sb-status").textContent =
-      "Your letter is sealed as a draft. It has not been sent and no booking has been confirmed.";
-          /* phones: after sealing, glide slowly down to the letter (user can still scroll) */
-    if (window.matchMedia("(max-width: 700px)").matches) {
-      setTimeout(function () {
-        var y = $("sb-letter").getBoundingClientRect().top + window.pageYOffset - 90;
-        var s = window.pageYOffset, d = y - s, t0 = null, DUR = 1600, raf;
-        function stopGlide() { cancelAnimationFrame(raf); }
-        window.addEventListener("wheel", stopGlide, { once: true, passive: true });
-        window.addEventListener("touchstart", stopGlide, { once: true, passive: true });
-        function step(t) {
-          if (t0 === null) t0 = t;
-          var p = Math.min((t - t0) / DUR, 1);
-          var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-          window.scrollTo(0, s + d * e);
-          if (p < 1) raf = requestAnimationFrame(step);
-        }
-        raf = requestAnimationFrame(step);
-      }, 450);
-    }
+      "Your letter is sealed. Online reservations are not open yet, so it has not been sent and no booking is confirmed.";
   });
 
-  $("sb-download").addEventListener("click", function () {
-    if (!state.sealed) return;
-    var f = form.elements;
-    var lines = [
-      "Stay request — TOL Living",
-      "",
-      "Name: " + f.name.value.trim(),
-      "Phone: " + f.phone.value.trim(),
-      "Email: " + (f.email.value.trim() || "not given"),
-      "Check-in: " + longDate(state.from),
-      "Check-out: " + longDate(state.to),
-      "Nights: " + nights(),
-      "Guests: " + guestsText(),
-      "",
-      "Draft only. Not sent, not booked."
-    ];
-    var url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" }));
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "tol-living-stay-request.txt";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+  /* ---------- prefill from the home page (search bar and property cards) ---------- */
+  var query = new URLSearchParams(window.location.search);
+  var wanted = query.get("name") || query.get("type");
+  form.querySelectorAll('input[name="property"]').forEach(function (r) {
+    if (r.value === wanted) r.checked = true;
   });
-
-  /* + / - steppers */
-  form.querySelectorAll(".sb-stepper").forEach(function (box) {
-    var input = box.querySelector("input");
-    var outEl = box.querySelector("output");
-    var min = Number(box.dataset.min), max = Number(box.dataset.max);
-    var btns = box.querySelectorAll("button");
-    function sync() {
-      var v = Number(input.value);
-      outEl.textContent = v;
-      btns[0].disabled = v <= min;
-      btns[1].disabled = v >= max;
-    }
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var v = Math.min(max, Math.max(min, Number(input.value) + Number(b.dataset.step)));
-        input.value = v;
-        sync();
-        input.dispatchEvent(new Event("input", { bubbles: true }));
-      });
-    });
-    sync();
-  });
+  function fromQuery(key) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(query.get(key) || "");
+    var d = m && new Date(+m[1], +m[2] - 1, +m[3]);
+    return d && d >= today ? d : null;
+  }
+  var qFrom = fromQuery("checkin"), qTo = fromQuery("checkout");
+  if (qFrom) {
+    state.from = qFrom;
+    state.month = new Date(qFrom.getFullYear(), qFrom.getMonth(), 1);
+    if (qTo && qTo > qFrom) state.to = qTo;
+  }
 
   calendar();
-  unseal();
-  update();
+  show(0, false);
 })();

@@ -278,13 +278,13 @@
   }
   requestAnimationFrame(tick);
 })();
-/* ===== Phone tab bar: first 4 tabs + "More" popup ===== */
+/* ===== Phone tab bar: Home, Stay, Dining + "More" popup ===== */
 (function () {
   var bar = document.querySelector('.tabbar');
   if (!bar) return;
   var tabs = [].slice.call(bar.querySelectorAll('a.tab'));
-  if (tabs.length <= 5) return;              // everything fits, no need for More
-  var rest = tabs.slice(4);
+  if (tabs.length <= 4) return;              // everything fits, no need for More
+  var rest = tabs.slice(3);
 
   var sheet = document.createElement('div');
   sheet.className = 'tab-more-sheet';
@@ -376,4 +376,88 @@
 
   setTimeout(blink, 1500);
   setInterval(blink, 4000);
+})();
+/* ===== Home Stay and Dining photos: tap / click anywhere opens the booking ===== */
+(function () {
+  document.querySelectorAll('.stay-half, .home .experience-section.dining .experience-photo').forEach(function (card) {
+    var link = card.querySelector('.stay-book');
+    if (!link) return;
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;   // arrows and the button keep their own action
+      link.click();
+    });
+  });
+})();
+
+/* ===== Initiatives carousel: swipe, arrows, dots, auto-advance ===== */
+(function () {
+  var track = document.querySelector('.init-grid');
+  if (!track) return;
+  var cards = track.children;
+
+  var nav = document.createElement('div');
+  nav.className = 'init-nav';
+  nav.innerHTML = '<button type="button" aria-label="Previous story">\u2039</button>' +
+    '<div class="init-dots" aria-hidden="true"></div>' +
+    '<button type="button" aria-label="Next story">\u203A</button>';
+  track.after(nav);
+  var btns = nav.querySelectorAll('button');
+  var dots = nav.querySelector('.init-dots');
+
+  function step() { return cards[1].offsetLeft - cards[0].offsetLeft; }
+  function positions() { return Math.round((track.scrollWidth - track.clientWidth) / step()) + 1; }
+  function current() { return Math.round(track.scrollLeft / step()); }
+
+  function mark() {
+    var n = positions();
+    while (dots.children.length > n) dots.lastChild.remove();
+    while (dots.children.length < n) dots.appendChild(document.createElement('span'));
+    [].forEach.call(dots.children, function (d, i) { d.classList.toggle('active', i === current()); });
+  }
+  /* own easing (like the Stay photos), so it glides even when the system has animations off */
+  var anim;
+  function slide(x) {
+    cancelAnimationFrame(anim);
+    var from = track.scrollLeft, t0 = null;
+    track.style.scrollSnapType = 'none';
+    function frame(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / 800, 1);
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      track.scrollLeft = from + (x - from) * e;
+      if (p < 1) anim = requestAnimationFrame(frame);
+      else track.style.scrollSnapType = '';
+    }
+    anim = requestAnimationFrame(frame);
+  }
+  /* a finger on the cards takes over */
+  track.addEventListener('touchstart', function () {
+    cancelAnimationFrame(anim);
+    track.style.scrollSnapType = '';
+  }, { passive: true });
+
+  function go(i) {
+    var n = positions();
+    slide(((i + n) % n) * step());
+  }
+
+  btns[0].addEventListener('click', function () { go(current() - 1); });
+  btns[1].addEventListener('click', function () { go(current() + 1); });
+  track.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
+  mark();
+
+  var timer;
+  function stop() { clearInterval(timer); }
+  function start() { stop(); timer = setInterval(function () { go(current() + 1); }, 3500); }
+  [track, nav].forEach(function (el) {
+    el.addEventListener('mouseenter', stop);
+    el.addEventListener('mouseleave', start);
+    el.addEventListener('focusin', stop);
+    el.addEventListener('focusout', start);
+    el.addEventListener('touchstart', stop, { passive: true });
+    el.addEventListener('touchend', start, { passive: true });
+  });
+  start();
 })();

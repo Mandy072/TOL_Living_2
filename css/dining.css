@@ -25,7 +25,7 @@
 .dn-moments {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 60px 6% 120px;
+  padding: 60px 6% 40px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
@@ -61,7 +61,7 @@
 
 .dn-moment h3 {
   font-family: var(--font-brand);
-  font-size: 38px;
+  font-size: 27px;
   font-weight: 400;
   line-height: 1.1;
   margin-bottom: 10px;
@@ -86,7 +86,7 @@
   border: 0;
   border-bottom: 2px solid transparent;
   font-family: var(--font-brand);
-  font-size: 28px;
+  font-size: 20px;
   color: inherit;
   cursor: pointer;
 }
@@ -181,7 +181,8 @@
 }
 
 .dn-closing h2 {
-  font-size: clamp(46px, 7vw, 88px);
+  font-size: clamp(33px, 5vw, 64px);
+  font-weight: 600;
   line-height: 1.05;
   margin-bottom: 36px;
   text-wrap: balance;
@@ -191,18 +192,11 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
   .dn-intro { padding: 80px 6% 20px; }
-  .dn-moments { grid-template-columns: 1fr; padding: 40px 6% 80px; gap: 48px; }
+  .dn-moments { grid-template-columns: 1fr; padding: 40px 6% 32px; gap: 48px; }
   .dn-moment:nth-child(2) { margin-top: 0; }
   .dn-arch { aspect-ratio: 4 / 5; }
   .dn-closing { min-height: 420px; padding: 80px 6%; }
   .sit-tabs button { font-size: 24px; }
-}
-@media (max-width: 960px) {
-  .rv-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 20px; }
-  .rv-side { display: contents; }
-  .rv-steps { order: 0; }
-  #rv-error, .rv-side > .btn, #rv-status { order: 1; }
-  #rv-letter { order: 2; }
 }
 .rv-select { width: 100%; max-width: 260px; height: 48px; padding: 0 14px; border: 1px solid var(--border); border-radius: 0; background: var(--card); font: inherit; font-size: 14px; color: var(--foreground); cursor: pointer; }
 .rv-select:focus { outline: none; border-color: var(--foreground); }

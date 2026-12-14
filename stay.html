@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/images/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Special+Elite&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Inter:wght@400;500;600&family=Special+Elite&display=swap">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="css/cover.css">
   <link rel="stylesheet" href="css/booking.css">
   <link rel="stylesheet" href="css/stay.css">
+  <link rel="stylesheet" href="css/wizard.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/mobile-app.css">
 </head>
@@ -63,85 +64,124 @@
       <div class="reserve-head">
         <div class="eyebrow">Request a stay</div>
         <h2>Tell us when you would like to arrive.</h2>
-        <p>Choose your dates and add a few details. Your request takes shape as a letter. Reservations are not open on this website yet, so nothing is sent or booked.</p>
+        <p>Four short steps, and we write your stay back to you as a letter. Reservations are not open on this website yet, so nothing is sent or booked.</p>
       </div>
 
-      <form class="reserve-grid" id="stay-form" novalidate>
-        <div class="reserve-steps">
-          <div class="step" role="group" aria-labelledby="step-dates">
-            <h3 class="step-title" id="step-dates"><span class="step-no">1</span> Your dates</h3>
-            <div class="picked" id="sb-picked" role="button" tabindex="0" aria-expanded="false" aria-controls="sb-pop" aria-label="Choose your dates">
-              <div><small>Check-in</small><strong id="sb-from">Select</strong></div>
-              <span class="nights" id="sb-nights">0 nights</span>
-              <div><small>Check-out</small><strong id="sb-to">Select</strong></div>
-            </div>
-            <div class="cal-pop" id="sb-pop" hidden>
-            <div class="cal-nav">
-              <button type="button" id="sb-prev" aria-label="Previous month">&larr;</button>
-              <span class="cal-hint" id="sb-hint" aria-live="polite"></span>
-              <button type="button" id="sb-next" aria-label="Next month">&rarr;</button>
-            </div>
-            <div class="cal-months" id="sb-months"></div>
-            <button type="button" class="link-btn" id="sb-clear">Clear dates</button>
-            </div>
+      <form class="wiz" id="stay-form" novalidate>
+        <ol class="wiz-progress" aria-label="Booking steps">
+          <li>Villa</li>
+          <li>Dates &amp; guests</li>
+          <li>Your details</li>
+          <li>Your letter</li>
+        </ol>
+
+        <!-- 1. Property. When the real names arrive, change "Property 1 / 2" in data-name and the <span>.
+             data-day is the price of the whole villa per day in rupees, whatever the number of guests. -->
+        <div class="wiz-step" data-step="0" role="group" aria-labelledby="wiz-h0">
+          <h3 class="wiz-title" id="wiz-h0" tabindex="-1">Choose your villa</h3>
+          <div class="wiz-props">
+              <label class="wiz-prop">
+                <input type="radio" name="property" value="property-a" data-name="Property 1" data-img="assets/images/tol-stay.webp" data-day="25000" checked>
+                <span>Property 1</span>
+              </label>
+              <label class="wiz-prop">
+                <input type="radio" name="property" value="property-b" data-name="Property 2" data-img="assets/images/tol-nature.webp" data-day="25000">
+                <span>Property 2</span>
+              </label>
+          </div>
+          <img class="wiz-photo" id="sb-photo" src="assets/images/tol-stay.webp" alt="Property 1">
+        </div>
+
+        <div class="wiz-step" data-step="1" role="group" aria-labelledby="wiz-h1" hidden>
+          <h3 class="wiz-title wiz-sr" id="wiz-h1" tabindex="-1">Dates and guests</h3>
+          <div class="wiz-dates">
+          <div class="wiz-cal">
+          <div class="picked">
+            <div><small>Check-in</small><strong id="sb-from">Select</strong></div>
+            <span class="nights" id="sb-nights">0 nights</span>
+            <div><small>Check-out</small><strong id="sb-to">Select</strong></div>
+          </div>
+          <div class="cal-nav">
+            <button type="button" id="sb-prev" aria-label="Previous month">&larr;</button>
+            <span class="wiz-month" id="sb-month" aria-live="polite"></span>
+            <button type="button" id="sb-next" aria-label="Next month">&rarr;</button>
+          </div>
+          <div class="cal-months" id="sb-months"></div>
           </div>
 
-          <div class="step" role="group" aria-labelledby="step-guests">
-            <h3 class="step-title" id="step-guests"><span class="step-no">2</span> Guests and details</h3>
-            <div class="form-grid">
-              <label class="form-field">
-                Your name *
-                <input name="name" autocomplete="name" required>
-              </label>
-              <label class="form-field">
-                Phone number *
-                <input type="tel" name="phone" autocomplete="tel" maxlength="25" required>
-              </label>
-              <label class="form-field wide">
-                Email address (optional)
-                <input type="email" name="email" autocomplete="email">
-              </label>
+          <div class="wiz-side">
+          <div class="wiz-row">
+            <label class="form-field">
+              Adults
+              <input type="text" name="adults" inputmode="numeric" maxlength="1" value="2" autocomplete="off">
+            </label>
+            <label class="form-field">
+              Children
+              <input type="text" name="children" inputmode="numeric" maxlength="1" value="0" autocomplete="off">
+            </label>
+          </div>
 
-              <div class="form-field sb-count">
-                <span>Number of Adults</span>
-                <div class="sb-stepper" data-count="adults" data-min="1" data-max="8">
-                  <button type="button" data-step="-1" aria-label="Fewer adults">&minus;</button>
-                  <output>2</output>
-                  <button type="button" data-step="1" aria-label="More adults">+</button>
-                  <input type="hidden" name="adults" value="2">
-                </div>
-              </div>
-              <div class="form-field sb-count">
-                <span>Number of Children</span>
-                <div class="sb-stepper" data-count="children" data-min="0" data-max="6">
-                  <button type="button" data-step="-1" aria-label="Fewer children">&minus;</button>
-                  <output>0</output>
-                  <button type="button" data-step="1" aria-label="More children">+</button>
-                  <input type="hidden" name="children" value="0">
-                </div>
-              </div>
-            </div>
+          <div class="wiz-amount" aria-live="polite">
+            <span>Amount <small>(₹25,000 per day)</small></span>
+            <strong id="sb-amount">—</strong>
+            <p id="sb-breakdown"></p>
+          </div>
+          </div>
           </div>
         </div>
 
-        <aside class="reserve-side">
+        <div class="wiz-step" data-step="2" role="group" aria-labelledby="wiz-h2" hidden>
+          <h3 class="wiz-title" id="wiz-h2" tabindex="-1">Your details</h3>
+          <div class="wiz-recap">
+            <img id="sb-recap-img" src="assets/images/tol-stay.webp" alt="">
+            <div>
+              <strong id="sb-recap-name">Property 1</strong>
+              <span id="sb-recap-dates"></span>
+              <span id="sb-recap-amount"></span>
+            </div>
+          </div>
+          <p class="wiz-lead">Who should we write back to?</p>
+          <div class="wiz-row wiz-fields">
+            <label class="form-field">
+              Your name *
+              <input name="name" autocomplete="name" placeholder="Enter your full name">
+            </label>
+            <label class="form-field">
+              Phone number *
+              <input type="tel" name="phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number">
+            </label>
+            <label class="form-field">
+              Email (optional)
+              <input type="email" name="email" autocomplete="email" placeholder="you@example.com">
+            </label>
+          </div>
+        </div>
+
+        <div class="wiz-step" data-step="3" role="group" aria-labelledby="wiz-h3" hidden>
+          <h3 class="wiz-title" id="wiz-h3" tabindex="-1">Your letter</h3>
           <div class="letter" id="sb-letter">
             <div class="postcard-heading">
-              <span>Stay request · TOL Living</span>
+              <span>Your stay · TOL Living</span>
               <div class="postage" aria-hidden="true"><img src="assets/images/tol-logo.png" alt=""></div>
             </div>
             <div class="letter-paper">
-              <p>Dear TOL Living,</p>
-              <p>We would like to arrive on <mark data-out="from">a day to be chosen</mark> and stay until <mark data-out="to">a day to be chosen</mark>, <mark data-out="nights">a few nights</mark> in all. There will be <mark data-out="guests">2 adults</mark>.</p>
-              <p class="letter-sign">With warmth,<br><mark data-out="name">your name</mark></p>
+              <p>Dear <mark data-out="name"></mark>,</p>
+              <p>Thank you for choosing TOL Living. Please confirm your stay at <mark data-out="property"></mark> from <mark data-out="from"></mark> to <mark data-out="to"></mark> (<mark data-out="nights"></mark>), for <mark data-out="guests"></mark>.</p>
+              <p>The amount for your stay is <mark data-out="amount"></mark> (₹25,000 per day).</p>
+              <p>We will reach you on <mark data-out="phone"></mark><span data-email hidden> or at <mark data-out="email"></mark></span>.</p>
+              <p>We look forward to welcoming you.</p>
+              <p class="letter-sign">With warmth,<br>TOL Living</p>
             </div>
-            <div class="seal" aria-hidden="true">Draft<br>ready</div>
+            <div class="seal" aria-hidden="true">Sealed</div>
           </div>
-          <p class="form-status" id="sb-error" role="alert" hidden></p>
-          <button type="submit" class="btn btn-correspondence">Seal this letter <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
-          <button type="button" class="btn btn-paper" id="sb-download" hidden>Download postcard</button>
-          <p class="form-note" id="sb-status" role="status"></p>
-        </aside>
+        </div>
+
+        <p class="form-status" id="sb-error" role="alert" hidden></p>
+        <div class="wiz-actions">
+          <button type="button" class="btn btn-paper" id="sb-back" hidden>Back</button>
+          <button type="submit" class="btn btn-correspondence" id="sb-go"><span>Next</span> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
+        </div>
+        <p class="form-note" id="sb-status" role="status"></p>
       </form>
     </section>
 

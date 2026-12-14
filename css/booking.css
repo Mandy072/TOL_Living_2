@@ -57,7 +57,7 @@
   align-items: center;
   gap: 14px;
   font-family: var(--font-brand);
-  font-size: 32px;
+  font-size: 23px;
   font-weight: 400;
   line-height: 1;
   margin-bottom: 24px;
@@ -96,7 +96,7 @@
 
 .picked strong {
   font-family: var(--font-brand);
-  font-size: 30px;
+  font-size: 22px;
   font-weight: 400;
 }
 
@@ -148,7 +148,7 @@
 
 .cal-month h4 {
   font-family: var(--font-brand);
-  font-size: 26px;
+  font-size: 19px;
   font-weight: 400;
   text-align: center;
   margin-bottom: 10px;
@@ -255,7 +255,7 @@
 
 .letter-paper {
   font-family: var(--font-brand);
-  font-size: 27px;
+  font-size: 19px;
   line-height: 40px;
   background: repeating-linear-gradient(
     to bottom,
@@ -303,7 +303,7 @@
   border-radius: 50%;
   color: var(--postal);
   font-family: var(--font-brand);
-  font-size: 22px;
+  font-size: 16px;
   line-height: 1;
   opacity: 0;
   transform: scale(2) rotate(-14deg);

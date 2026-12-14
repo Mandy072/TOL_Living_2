@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/images/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Special+Elite&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Inter:wght@400;500;600&family=Special+Elite&display=swap">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="css/dining.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/mobile-app.css">
-  <link rel="stylesheet" href="css/dining-reserve.css">
+  <link rel="stylesheet" href="css/table.css">
 </head>
 <body class="has-cover">
   <header class="site-header">
@@ -60,142 +60,128 @@
       </div>
       <span class="cover-credit">Illustrative photography</span>
     </section>
-        <!-- ===== Reserve a table ===== -->
-    <section class="rv" id="reserve">
-      <div class="rv-inner">
 
-        <div class="rv-head">
-          <div class="eyebrow">Reserve a table</div>
-          <h2>Write yourself into the evening.</h2>
-          <p>Choose a sitting, pick a day and sign your name. Your reservation takes shape as a postcard.</p>
-        </div>
+    <!-- ===== Reserve a table ===== -->
+    <section class="reserve tb" id="reserve">
+      <div class="reserve-head">
+        <h2>Reserve your table</h2>
+        <p>Brunch and sundowners, every Saturday and Sunday. Reservations are not open on this website yet, so nothing is sent or booked.</p>
+      </div>
 
-        <form class="rv-grid" id="rv-form" novalidate>
+      <form class="tb-box" id="rv-form" novalidate>
+        <!-- Fixed price card. Keep these rates the same as data-price on the sittings. -->
+        <aside class="tb-side" aria-label="Charges per person">
+          <img src="assets/images/tol-dining.webp" alt="Dining table overlooking the forest">
+          <dl>
+            <div><dt>Brunch<small>Sat &amp; Sun, 11:00 am – 2:00 pm</small></dt><dd>₹1,500<small>per person</small></dd></div>
+            <div><dt>Sundowners<small>Sat &amp; Sun, 4:00 pm – 8:00 pm</small></dt><dd>₹1,200<small>per person</small></dd></div>
+            <div><dt>Weekday Eats<small>Mon – Fri</small></dt><dd>On request</dd></div>
+          </dl>
+          <p>Indicative charges.</p>
+        </aside>
 
-          <!-- ===== Left: the four steps ===== -->
-          <div class="rv-steps">
+        <div class="tb-main">
+          <ol class="tb-progress" aria-label="Reservation steps">
+            <li>Sitting</li>
+            <li>Day</li>
+            <li>Details</li>
+            <li>Confirm</li>
+          </ol>
 
-            <!-- 1: sitting -->
-            <div class="rv-step">
-              <div class="rv-step-label"><span class="rv-no">1</span> Choose a sitting</div>
-
-              <div class="rv-radios" role="radiogroup" aria-label="Choose a sitting">
-                <!-- Edit the text, days (6 = Saturday, 0 = Sunday) and times here -->
-                <button type="button" class="rv-card" role="radio" aria-checked="false"
-                        data-key="brunch" data-label="Brunch" data-days="6,0" data-time="11:00 am – 2:00 pm">
-                  <span class="rv-radio" aria-hidden="true"></span>
-                  <span class="rv-card-body">
-                    <span class="rv-card-top"><strong class="rv-title">Brunch</strong><span class="rv-chip">Sat &amp; Sun</span></span>
-                    <span class="rv-text">A slow four-course brunch to start the weekend, served at the table.</span>
-                    <span class="rv-when">11:00 am – 2:00 pm</span>
-                  </span>
-                </button>
-
-                <button type="button" class="rv-card" role="radio" aria-checked="false"
-                        data-key="sundowners" data-label="Sundowners" data-days="6,0" data-time="4:00 pm – 8:00 pm">
-                  <span class="rv-radio" aria-hidden="true"></span>
-                  <span class="rv-card-body">
-                    <span class="rv-card-top"><strong class="rv-title">Sundowners</strong><span class="rv-chip">Sat &amp; Sun</span></span>
-                    <span class="rv-text">Golden hour at the table: good company while the hills go quiet.</span>
-                    <span class="rv-when">4:00 pm – 8:00 pm</span>
-                  </span>
-                </button>
-              </div>
-
-              <a class="rv-card rv-card-link" href="contact.html?enquiry=weekday-eats">
-                <span class="rv-card-body">
-                  <span class="rv-card-top"><strong class="rv-title">Weekday Eats</strong><span class="rv-chip">Mon – Fri</span></span>
-                  <span class="rv-text">Prefer a weekday table? Tell us what you have in mind and we will plan it with you.</span>
-                  <span class="rv-more">Enquire <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          <div class="tb-step" role="group" aria-labelledby="tb-h0">
+            <h3 id="tb-h0" tabindex="-1">Choose a sitting</h3>
+            <!-- Edit the text, days (6 = Saturday, 0 = Sunday) and times here.
+                 data-price is an INDICATIVE price per guest in rupees: replace with the real one. -->
+            <div class="tb-sits">
+              <label class="tb-sit">
+                <input type="radio" name="sitting" value="brunch" data-price="1500" data-label="Brunch" data-days="6,0" data-time="11:00 am – 2:00 pm" data-img="assets/images/tol-dining.webp">
+                <span class="tb-sit-card">
+                  <img src="assets/images/tol-dining.webp" alt="">
+                  <span class="tb-sit-body"><strong>Brunch</strong><em>11:00 am – 2:00 pm<i class="tb-price"> · ₹1,500 per person</i></em><span>Four slow courses, served at the table.</span></span>
+                </span>
+              </label>
+              <label class="tb-sit">
+                <input type="radio" name="sitting" value="sundowners" data-price="1200" data-label="Sundowners" data-days="6,0" data-time="4:00 pm – 8:00 pm" data-img="assets/images/tol-nature.webp">
+                <span class="tb-sit-card">
+                  <img src="assets/images/tol-nature.webp" alt="">
+                  <span class="tb-sit-body"><strong>Sundowners</strong><em>4:00 pm – 8:00 pm<i class="tb-price"> · ₹1,200 per person</i></em><span>Golden hour while the hills go quiet.</span></span>
+                </span>
+              </label>
+              <a class="tb-sit" href="contact.html?enquiry=weekday-eats">
+                <span class="tb-sit-card">
+                  <img src="assets/images/tol-stay.webp" alt="">
+                  <span class="tb-sit-body"><strong>Weekday Eats</strong><em>Mon – Fri</em><span>A weekday table, planned with you.</span><b>Contact us &rarr;</b></span>
                 </span>
               </a>
             </div>
+          </div>
 
-            <!-- 2: guests -->
-            <div class="rv-step">
-              <div class="rv-step-label"><span class="rv-no">2</span> How many guests?</div>
-                            <select class="rv-select" id="rv-guests-select" aria-label="Number of guests">
-                <option value="1">1 guest</option>
-                <option value="2" selected>2 guests</option>
-                <option value="3">3 guests</option>
-                <option value="4">4 guests</option>
-                <option value="5">5 guests</option>
-                <option value="6">6 guests</option>
-                <option value="7">7 guests</option>
-                <option value="8">8 guests</option>
-                <option value="9">9 guests</option>
-                <option value="10">10 guests</option>
-                <option value="11">11 guests</option>
-                <option value="12">12 guests</option>
-                <option value="13">12+ guests</option>
-              </select>
-              <p class="rv-small">Groups of more than 12? <a href="contact.html?enquiry=group-dining">Contact us</a>.</p>
+          <div class="tb-step" role="group" aria-labelledby="tb-h1" hidden>
+            <h3 class="tb-sr" id="tb-h1" tabindex="-1">Pick a day</h3>
+            <div class="tb-head">
+              <button type="button" id="rv-prev" aria-label="Previous month">&lsaquo;</button>
+              <strong id="rv-month" aria-live="polite"></strong>
+              <button type="button" id="rv-next" aria-label="Next month">&rsaquo;</button>
             </div>
-
-            <!-- 3: day -->
-            <div class="rv-step">
-              <div class="rv-step-label"><span class="rv-no">3</span> Pick a day</div>
-              <button type="button" class="rv-datebtn" id="rv-datebtn" aria-expanded="false" aria-controls="rv-cal">
-                <span id="rv-datetext">Select a day</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
-              </button>
-              <div class="rv-cal" id="rv-cal" hidden>
-                <div class="rv-cal-nav">
-                  <button type="button" id="rv-prev" aria-label="Previous month">&lsaquo;</button>
-                  <span id="rv-month"></span>
-                  <button type="button" id="rv-next" aria-label="Next month">&rsaquo;</button>
-                </div>
-                <div class="rv-cal-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-                <div class="rv-cal-grid" id="rv-days"></div>
+            <div class="tb-week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+            <div class="tb-days" id="rv-days"></div>
+            <div class="tb-guests">
+              <span><span id="tb-glabel">Guests</span><span class="tb-note">More than 12? <a href="contact.html?enquiry=group-dining">Contact us</a></span></span>
+              <div class="tb-stepper" role="group" aria-labelledby="tb-glabel">
+                <button type="button" data-step="-1" aria-label="Fewer guests">&minus;</button>
+                <output id="tb-count" aria-live="polite">2</output>
+                <button type="button" data-step="1" aria-label="More guests">+</button>
               </div>
-              <p class="rv-small" id="rv-hint">Choose a sitting first to see the days we serve it.</p>
             </div>
-
-            <!-- 4: sign your name -->
-            <div class="rv-step">
-              <div class="rv-step-label"><span class="rv-no">4</span> Sign your name</div>
-              <div class="form-grid">
-                <label class="form-field">
-                  Name *
-                  <input name="name" autocomplete="name" placeholder="Your full name" required>
-                </label>
-                <label class="form-field">
-                  Phone *
-                  <input type="tel" name="phone" autocomplete="tel" placeholder="Your phone number" maxlength="25" required>
-                </label>
-              </div>
+            <div class="tb-amount" aria-live="polite">
+              <span>Amount payable<small data-sum="rate"></small></span>
+              <strong data-sum="total"></strong>
             </div>
           </div>
 
-          <!-- ===== Right: the letter ===== -->
-          <aside class="rv-side">
+          <div class="tb-step" role="group" aria-labelledby="tb-h2" hidden>
+            <h3 id="tb-h2" tabindex="-1">Your details</h3>
+            <p class="tb-line"></p>
+            <label class="tb-field">
+              Your name
+              <input name="name" autocomplete="name" placeholder="Full name">
+              <small id="tb-err-name"></small>
+            </label>
+            <label class="tb-field">
+              Phone number
+              <input type="tel" name="phone" autocomplete="tel" maxlength="25" placeholder="10-digit mobile number">
+              <small id="tb-err-phone"></small>
+            </label>
+            <label class="tb-field">
+              Email (optional)
+              <input type="email" name="email" autocomplete="email" placeholder="you@example.com">
+              <small id="tb-err-email"></small>
+            </label>
+          </div>
+
+          <div class="tb-step" role="group" aria-labelledby="tb-h3" hidden>
+            <h3 id="tb-h3" tabindex="-1">Your letter</h3>
             <div class="letter" id="rv-letter">
-              <div class="postcard-heading">
-                <span>A table at TOL Living</span>
-                <div class="postage" aria-hidden="true"><img src="assets/images/tol-logo.png" alt=""></div>
-              </div>
               <div class="letter-paper">
-                <p>Dear TOL Living,</p>
-                <p>Please keep <mark data-out="table">a table</mark> for <mark data-out="guests">2 guests</mark> on <mark data-out="date">a day to be chosen</mark>, <mark data-out="time">a time to be chosen</mark>.</p>
-                <p class="letter-sign">With warmth,<br><mark data-out="name">your name</mark></p>
+                <p>Dear <mark data-out="name"></mark>,</p>
+                <p>Thank you for choosing to dine with us. Please confirm your reservation of <mark data-out="table"></mark> for <mark data-out="guests"></mark> on <mark data-out="date"></mark>, <mark data-out="time"></mark>.</p>
+                <p>Amount payable: <mark data-out="total"></mark> (indicative).</p>
+                <p>We will reach you on <mark data-out="phone"></mark><span data-email hidden> or at <mark data-out="email"></mark></span>.</p>
+                <p>We look forward to hosting you.</p>
+                <p class="letter-sign">With warmth,<br>TOL Living</p>
               </div>
-              <div class="seal" aria-hidden="true">Draft<br>ready</div>
+              <div class="seal" aria-hidden="true">Sealed</div>
             </div>
+          </div>
 
-            <p class="form-status" id="rv-error" role="alert" hidden></p>
-            <button type="submit" class="btn btn-correspondence">Seal my reservation <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
-            <p class="form-note" id="rv-status" role="status"></p>
-          </aside>
-
-        </form>
-      </div>
-    </section>
-
-
-    <section class="dn-intro">
-      <div class="eyebrow">The art of eating slowly</div>
-      <h2>A meal is more<br>than what is served.</h2>
-      <p>A warm cup in the morning, an unhurried lunch, a long conversation after dark. Choose your moment, pick your table, and we will keep the evening in mind.</p>
+          <p class="tb-error" id="rv-error" role="alert" hidden></p>
+          <div class="tb-actions">
+            <button type="button" class="btn btn-paper" id="rv-back" hidden>Back</button>
+            <button type="submit" class="btn btn-correspondence" id="rv-go"><span>Next</span> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="tb-status" id="rv-status" role="status"></p>
+        </div>
+      </form>
     </section>
 
     <section class="dn-moments">
@@ -218,7 +204,6 @@
         <p>Warm plates, gentle conversation and quiet hills.</p>
       </article>
     </section>
-
 
     <section class="dn-closing">
       <img src="assets/images/tol-nature.webp" alt="" loading="lazy">

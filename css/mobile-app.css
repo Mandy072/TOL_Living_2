@@ -48,7 +48,7 @@
     bottom: 0;
     z-index: 60;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     background: color-mix(in oklch, var(--card) 92%, transparent);
     -webkit-backdrop-filter: blur(14px) saturate(1.4);
@@ -148,7 +148,7 @@
 @media (max-width: 860px) {
   .tabbar {
     display: grid !important;
-    grid-template-columns: repeat(5, 1fr) !important;
+    grid-template-columns: repeat(4, 1fr) !important;
     flex-wrap: nowrap !important;
   }
 }
@@ -166,7 +166,7 @@
 .tab-more-sheet[hidden] { display: none; }
 .tab-more-sheet .more-link {
   display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 10px;
-  font-family: 'Caveat', cursive; font-size: 20px; color: #2a2218; text-decoration: none;
+  font-family: var(--font-brand); font-size: 14px; color: #2a2218; text-decoration: none;
 }
 .tab-more-sheet .more-link:active,
 .tab-more-sheet .more-link[aria-current] { background: rgba(138,47,47,.09); color: #6b1d1d; }

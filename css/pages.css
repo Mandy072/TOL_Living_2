@@ -1,6 +1,15 @@
 /* Page-specific sections */
 
 /* ---------- Home ---------- */
+/* hero sections on every page and Our Philosophy keep the original letter fonts */
+.brand-hero,
+.page-cover,
+.page-intro,
+.about-section {
+  --font-correspondence: var(--font-letter);
+  --font-brand: var(--font-script);
+  font-family: var(--font-correspondence);
+}
 /* Scroll-driven hero: wordmark first, image opens from the centre as you scroll.
    --r (reveal), --intro (wordmark opacity) and --t (title opacity) are set by js/hero-scroll.js.
    Without JS the hero simply shows the finished state. */
@@ -13,6 +22,11 @@
 
 .js-hero .brand-hero {
   height: 260vh;
+}
+
+/* phones/tablets: shorter run, so the intro takes fewer swipes (raise for a slower reveal) */
+@media (max-width: 860px) {
+  .js-hero .brand-hero { height: 170vh; }
 }
 
 .hero-stage {
@@ -151,17 +165,21 @@
 }
 
 .about-letter h2 {
-  font-size: 26px;
+  font-size: 28px;
   line-height: 1.6;
   font-weight: 400;
   max-width: 330px;
 }
 
 .letter-copy p {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.95;
   margin-bottom: 20px;
 }
+
+/* Philosophy buttons use the site font, not the typewriter one */
+.about-section .btn { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.about-section .eyebrow { font-size: 13px; }
 
 .letter-copy p:last-child {
   margin-bottom: 0;
@@ -179,7 +197,7 @@
   justify-content: space-between;
   border-top: 1px solid var(--border);
   padding: 21px 0 24px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .experience-photo {
@@ -342,3 +360,8 @@
   opacity: 0.55;
   transform: scale(1) rotate(-14deg);
 }
+/* Contact has no photo cover: its intro is the hero, so the heading is handwritten too */
+.page-intro h1 { font-family: var(--font-brand); font-size: clamp(46px, 7vw, 72px); }
+
+/* breathing room between the search bar and the Stay section */
+.search-section + .experience-section { margin-top: clamp(32px, 5vw, 64px); }
