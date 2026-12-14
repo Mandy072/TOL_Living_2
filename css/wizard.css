@@ -27,10 +27,6 @@
 .wiz-prop input:focus-visible + span { outline: 2px solid var(--ring); outline-offset: 2px; }
 .wiz-photo { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 14px; }
 
-.wiz .cal-months { display: block; max-width: 400px; margin-inline: auto; }
-.wiz .cal-nav button { width: 34px; height: 34px; }
-.wiz .cal-days { row-gap: 2px; }
-.wiz .cal-days button { height: 38px; }
 .wiz .link-btn { margin-top: 6px; font-size: 11px; }
 
 .wiz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
@@ -38,10 +34,6 @@
 .wiz .form-field { min-width: 0; font-size: 12px; }
 .wiz .form-field input { width: 100%; font-size: 16px; }
 
-.wiz-amount { margin-top: 20px; padding: 16px 18px; background: var(--card); border: 1px dashed var(--postal); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
-.wiz-amount small { color: var(--muted-foreground); }
-.wiz-amount strong { font-size: 26px; font-weight: 600; color: var(--postal); }
-.wiz-amount p { width: 100%; font-size: 12px; color: var(--muted-foreground); }
 
 .wiz .letter { transform: none; }
 .wiz .letter-sign { padding-right: 90px; }
@@ -66,25 +58,9 @@
 .wiz-photo { aspect-ratio: auto; height: clamp(160px, 34svh, 300px); margin-top: 10px; }
 .wiz-prop span { padding: 10px; }
 
-.wiz .picked { grid-template-columns: 1fr auto 1fr; gap: 8px; padding-bottom: 8px; margin-bottom: 8px; }
-.wiz .picked strong { display: block; font-size: 17px; line-height: 1.3; }
-.wiz .picked .nights { grid-column: auto; grid-row: auto; padding: 3px 10px; }
-.wiz .cal-nav { margin-bottom: 2px; }
-.wiz .cal-nav button { width: 30px; height: 30px; }
-.wiz-month { font-size: 14px; font-weight: 600; }
-.wiz .cal-month h4 { display: none; }
-.wiz .cal-week { margin-bottom: 0; }
-.wiz .cal-days { row-gap: 1px; }
-.wiz .cal-days button { height: clamp(28px, 4.4svh, 34px); padding: 0; font-size: 13px; }
 
 .wiz-row { margin-top: 10px; gap: 12px; }
-#wiz-h1 ~ .wiz-dates .form-field { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
-#wiz-h1 ~ .wiz-dates .form-field input { width: 52px; height: 34px; min-height: 0; padding: 0; text-align: center; border: 1px solid var(--border); background: var(--card); }
 
-.wiz-amount { margin-top: 10px; padding: 8px 12px; gap: 2px; align-items: center; }
-.wiz-amount span { font-size: 12px; }
-.wiz-amount strong { font-size: 20px; line-height: 1.2; }
-.wiz-amount p { font-size: 11px; line-height: 1.4; }
 
 .wiz .letter { padding: 14px 16px 18px; }
 .wiz .letter .postcard-heading { margin-bottom: 8px; padding-bottom: 8px; }
@@ -96,10 +72,6 @@
 .wiz-actions { margin-top: 12px; }
 .wiz .wiz-actions .btn { min-height: 42px; height: 42px; }
 
-@media (min-width: 700px) {
-  .wiz-dates { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center; }
-  .wiz-side .wiz-row { grid-template-columns: 1fr; margin-top: 0; }
-}
 @media (max-width: 700px) {
   .wiz { margin-top: 24px; padding: 14px 12px; }
 }
@@ -110,41 +82,21 @@
 .wiz-title { font-size: 22px; }
 .wiz-prop span { padding: 14px; font-size: 17px; }
 .wiz-photo { height: clamp(180px, 46svh, 440px); }
-.wiz .picked strong { font-size: 21px; }
-.wiz-month { font-size: 17px; }
-.wiz .cal-months { max-width: 460px; }
-.wiz .cal-week span { font-size: 11px; }
-.wiz .cal-days button { height: clamp(30px, calc((100svh - 390px) / 6), 52px); font-size: 15px; }
-#wiz-h1 ~ .wiz-dates .form-field { font-size: 15px; }
-#wiz-h1 ~ .wiz-dates .form-field input { width: 76px; height: 44px; font-size: 18px; }
 .wiz-row { gap: 16px; }
-.wiz-amount { padding: 14px 18px; }
-.wiz-amount span { font-size: 15px; }
-.wiz-amount strong { font-size: 28px; }
-.wiz-amount p { font-size: 13px; }
 .wiz .letter { padding: 22px 28px 26px; }
 .wiz .letter-paper { font-size: 17px; line-height: 30px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, var(--border) 29px, var(--border) 30px); }
 .wiz .wiz-actions .btn { min-height: 48px; height: 48px; font-size: 14px; }
-@media (min-width: 700px) {
-  .wiz-dates { gap: 36px; }
-  .wiz-side .wiz-row { gap: 14px; }
-}
 @media (max-width: 700px) {
   .reserve { padding-left: 10px; padding-right: 10px; }
   .wiz { padding: 16px 14px; }
   .wiz-progress li { font-size: 11px; }
   .wiz-title { font-size: 20px; }
-  .wiz .cal-days button { height: clamp(31px, calc((100svh - 500px) / 6), 48px); }
   .wiz .letter { padding: 16px 16px 20px; }
   .wiz .letter-paper { font-size: 15px; line-height: 28px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--border) 27px, var(--border) 28px); }
 }
 /* short phones: trim the extras so six-week months still fit */
 @media (max-width: 700px) and (max-height: 740px) {
   .wiz { padding-top: 10px; padding-bottom: 10px; }
-  .wiz-amount { padding: 6px 12px; }
-  .wiz-amount strong { font-size: 22px; }
-  .wiz .cal-days button { height: 30px; }
-  #wiz-h1 ~ .wiz-dates .form-field input { height: 36px; }
   .wiz .wiz-actions .btn { min-height: 42px; height: 42px; }
 }
 
@@ -165,7 +117,6 @@
 
 /* wider booking card: lines up with the rest of the page on laptops, nearly edge to edge on phones */
 .wiz { max-width: 1240px; }
-.wiz .cal-months { max-width: 560px; }
 @media (max-width: 700px) {
   .reserve#reserve { padding-left: 4px; padding-right: 4px; }
   .wiz { padding-left: 10px; padding-right: 10px; }
@@ -198,4 +149,30 @@
 @media (min-width: 701px) {
   .wiz { max-width: clamp(760px, calc((100svh - 420px) * 16 / 9 + 62px), 1000px); }
   .wiz .wiz-photo { max-width: none; }
+}
+
+/* ---------- Date step: same layout as the Dining reservation (base styles: table.css) ---------- */
+.wiz .tb-side { display: none; }
+.wiz.is-dates { display: grid; grid-template-columns: 340px minmax(0, 1fr); max-width: 960px; padding: 0; background: var(--card); border-radius: 14px; overflow: hidden; }
+.wiz.is-dates .tb-side { display: flex; }
+.wiz.is-dates .wiz-main { display: flex; flex-direction: column; min-width: 0; min-height: 500px; padding: 24px 28px; }
+.wiz.is-dates .wiz-progress { gap: 6px; margin-bottom: 22px; }
+.wiz.is-dates .wiz-progress li { font-size: 12px; text-align: left; }
+.wiz .tb-days button.in { background: color-mix(in oklch, var(--foreground) 18%, var(--card)); }
+.wiz .tb-guests { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.wiz-guest { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wiz-guest .tb-note { font-size: 12px; }
+.wiz.is-dates .wiz-actions { margin-top: auto; padding-top: 12px; }
+.wiz.is-dates .wiz-actions .btn { border-radius: 10px; }
+.wiz.is-dates .wiz-actions [type="submit"] { flex: 1; }
+@media (min-width: 761px) {
+  .wiz .tb-days button { height: 31px; }
+}
+@media (max-width: 760px) {
+  .wiz.is-dates { grid-template-columns: minmax(0, 1fr); }
+  .wiz.is-dates .tb-side { display: none; }
+  .wiz.is-dates .wiz-main { min-height: 0; padding: 14px 12px; }
+  .wiz.is-dates .wiz-progress { margin-bottom: 12px; }
+  .wiz .tb-days button { height: 38px; }
+  .wiz .tb-guests { grid-template-columns: 1fr; gap: 8px; }
 }

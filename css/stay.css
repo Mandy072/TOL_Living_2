@@ -81,3 +81,47 @@
   .lc-card:nth-child(n) { transform: rotate(0); }
   .lc-card:nth-child(2) { transform: rotate(0.8deg); }
 }
+
+/* ---------- Chosen property: photos and Book Now ---------- */
+.picks[hidden], .pick[hidden], .reserve[hidden] { display: none; }
+.picks { max-width: var(--max-width); margin: 0 auto; padding: 40px clamp(16px, 4vw, 56px) 0; }
+
+.pick-gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; height: clamp(320px, 56vh, 520px); border-radius: 18px; overflow: hidden; }
+.pick-gallery img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.pick-gallery img:first-child { grid-row: 1 / 3; }
+.pick-info { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0 40px; }
+.pick-info h2 { font-size: 27px; font-weight: 600; line-height: 1.3; }
+.pick-info p { font-size: 14px; color: var(--muted-foreground); }
+.pick-info .btn { flex: none; justify-content: center; min-width: 200px; min-height: 50px; border-radius: 12px; }
+
+/* phones: swipe through the photos, full-width button */
+@media (max-width: 700px) {
+  .picks { padding: 24px 16px 0; }
+  .pick-gallery { display: flex; height: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .pick-gallery::-webkit-scrollbar { display: none; }
+  .pick-gallery img { flex: 0 0 88%; width: auto; min-width: 0; height: auto; aspect-ratio: 4 / 3; border-radius: 14px; scroll-snap-align: start; }
+  .pick-info { flex-direction: column; align-items: stretch; gap: 14px; padding: 14px 0 28px; }
+  .pick-info h2 { font-size: 23px; }
+}
+
+/* ---------- Total price inside the search bar ---------- */
+.search-bar .search-price { cursor: default; }
+.search-bar .search-price[hidden] { display: none; }
+.search-price strong { font-size: 20px; font-weight: 600; line-height: 1; color: var(--postal); white-space: nowrap; }
+@media (max-width: 860px) {
+  .search-bar .search-price { grid-column: 1 / -1; border-style: dashed; border-color: var(--postal); }
+  .search-price .search-text { flex: 1; flex-direction: row; align-items: center; justify-content: space-between; }
+  .search-bar .search-date { padding-left: 10px; padding-right: 6px; gap: 8px; }
+  .search-bar .date-text { font-size: 15px; }
+}
+@media (max-width: 420px) {
+  .search-bar .search-date .search-icon { display: none; } /* room for the full date */
+}
+
+/* breathing room between the two properties and above the footer */
+.picks { padding-bottom: 112px; }
+.pick:not([hidden]) + .pick { margin-top: 40px; }
+@media (max-width: 700px) {
+  .picks { padding-bottom: 72px; }
+  .pick:not([hidden]) + .pick { margin-top: 24px; }
+}

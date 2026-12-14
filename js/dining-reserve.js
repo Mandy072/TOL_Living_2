@@ -12,6 +12,7 @@
   var LAST = steps.length - 1;
   var MONTHS_AHEAD = 6, MAX_GUESTS = 12;
 
+  var payTimer;
   var today = new Date();
   today.setHours(0, 0, 0, 0);
   var firstMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -37,7 +38,8 @@
     return !!s && date >= today && s.dataset.days.split(",").map(Number).indexOf(date.getDay()) !== -1;
   }
   function put(attr, key, value) {
-    form.querySelector("[" + attr + '="' + key + '"]').textContent = value;
+    /* a value can appear in more than one place (day step, summary, letter) */
+    form.querySelectorAll("[" + attr + '="' + key + '"]').forEach(function (el) { el.textContent = value; });
   }
 
   /* ---------- calendar: only the days the sitting is served can be picked ---------- */
@@ -87,7 +89,9 @@
     put("data-out", "name", form.elements.name.value.trim());
     put("data-out", "phone", form.elements.phone.value);
     put("data-out", "email", form.elements.email.value.trim());
-    form.querySelector("[data-email]").hidden = !form.elements.email.value.trim();
+    form.querySelectorAll("[data-email]").forEach(function (el) { el.hidden = !form.elements.email.value.trim(); });
+    put("data-out", "sitting", s ? s.dataset.label : "");
+    put("data-out", "hours", s ? s.dataset.time : "");
 
     form.querySelector(".tb-line").textContent =
       (s ? s.dataset.label : "") + " \u00B7 " + (state.date ? longDate(state.date) : "") + " \u00B7 " + guestsText() + " \u00B7 " + total;
@@ -145,7 +149,13 @@
     });
     $("rv-back").hidden = step === 0;
     $("rv-go").hidden = false;
-    $("rv-go").querySelector("span").textContent = step === LAST ? "Confirm & Pay" : "Next";
+    $("rv-go").querySelector("span").textContent = step === LAST ? "Proceed to Pay" : "Next";
+    /* leaving the last step cancels a pending letter and brings the summary back */
+    clearTimeout(payTimer);
+    $("rv-go").disabled = false;
+    $("rv-summary").hidden = false;
+    $("rv-letter").hidden = true;
+    $("tb-h3").textContent = "Booking summary";
     $("rv-letter").classList.remove("sealed");
     $("rv-status").textContent = "";
     clearErrors();
@@ -195,10 +205,18 @@
       show(state.step + 1, true);
       return;
     }
-    $("rv-letter").classList.add("sealed");
-    $("rv-go").hidden = true;
-    $("rv-status").textContent =
-      "Your letter is sealed. Online payment is not available yet, so you have not been charged and no table is booked.";
+    $("rv-go").disabled = true;
+    $("rv-go").querySelector("span").textContent = "Please wait\u2026";
+    payTimer = setTimeout(function () {
+      $("rv-summary").hidden = true;
+      $("rv-letter").hidden = false;
+      $("rv-letter").classList.add("sealed");
+      $("tb-h3").textContent = "Your letter";
+      $("tb-h3").focus({ preventScroll: true });
+      $("rv-go").hidden = true;
+      $("rv-status").textContent =
+        "Your letter is sealed. Online payment is not available yet, so you have not been charged and no table is booked.";
+    }, 3000);
   });
 
   days();

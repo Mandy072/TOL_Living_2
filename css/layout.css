@@ -249,8 +249,25 @@
   z-index: 10;
   border-bottom: 1px solid transparent;
   color: var(--background);
-  transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s, transform 0.3s;
 }
+
+/* ---------- Header hides on scroll down, returns on scroll up (js/main.js) ---------- */
+/* pages without a cover photo: keep the header at the top so it can return */
+body:not(.home):not(.has-cover) .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--background);
+  box-shadow: 0 0 0 100vmax var(--background);
+  clip-path: inset(0 -100vmax);
+  transition: transform 0.3s;
+}
+
+/* the mobile dropdown hangs below the header, so it must not be clipped */
+body:not(.home):not(.has-cover) .site-header:has(.site-nav.open) { clip-path: none; box-shadow: none; }
+
+body .site-header.is-away:not(:has(:focus-visible)) { transform: translateY(-100%); }
 
 :is(.home, .has-cover) .site-header[data-state="paper"] {
   color: var(--foreground);

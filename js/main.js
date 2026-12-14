@@ -34,6 +34,21 @@
     syncHeader();
   }
 
+  /* Header: slide away on scroll down, bring it back after a small scroll up */
+  var head = document.querySelector(".site-header");
+  if (head) {
+    var lastY = window.pageYOffset, turnY = lastY, goingDown = true;
+    window.addEventListener("scroll", function () {
+      var y = Math.max(0, window.pageYOffset);
+      if (y === lastY) return;
+      if ((y > lastY) !== goingDown) { goingDown = y > lastY; turnY = lastY; }
+      lastY = y;
+      var menuOpen = nav && nav.classList.contains("open");
+      if (y <= head.offsetHeight || menuOpen) head.classList.remove("is-away");
+      else if (Math.abs(y - turnY) > 10) head.classList.toggle("is-away", goingDown);
+    }, { passive: true });
+  }
+
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
@@ -135,7 +150,7 @@
     var nights = document.getElementById('dp-nights');
     if (start && end) {
       var n = Math.round((end - start) / 86400000);
-      nights.textContent = n + (n === 1 ? ' night' : ' nights');
+      nights.textContent = n + (n === 1 ? ' day' : ' days');
     } else {
       nights.textContent = start ? 'Now pick your departure' : 'Pick arrival and departure';
     }
@@ -143,6 +158,8 @@
   }
 
   function open() {
+    var ci = document.getElementById('checkin').value, co = document.getElementById('checkout').value;
+    savedStart = ci ? fromIso(ci) : null; savedEnd = co ? fromIso(co) : null;
     start = savedStart; end = savedEnd;
     var base = start || today;
     view = new Date(Math.max(+firstMonth, +new Date(base.getFullYear(), base.getMonth(), 1)));

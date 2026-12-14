@@ -12,6 +12,7 @@
   var LAST = steps.length - 1;
   var LIMITS = { adults: [1, 8], children: [0, 6] };
 
+  var payTimer;
   var today = new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -35,7 +36,8 @@
   function rupees(n) {
     return "\u20B9" + n.toLocaleString("en-IN");
   }
-  function nights() {
+  /* 18 to 22 Dec is 4 days */
+  function stayDays() {
     return state.from && state.to ? Math.round((state.to - state.from) / 86400000) : 0;
   }
   function property() {
@@ -54,11 +56,12 @@
   }
   function amount() {
     var p = property().dataset;
-    if (!nights() || !countOk("adults") || !countOk("children")) return 0;
-    return nights() * Number(p.day);
+    if (!stayDays() || !countOk("adults") || !countOk("children")) return 0;
+    return stayDays() * Number(p.day);
   }
+  /* a value can appear in both the summary and the letter */
   function out(key, value) {
-    form.querySelector('[data-out="' + key + '"]').textContent = value;
+    form.querySelectorAll('[data-out="' + key + '"]').forEach(function (el) { el.textContent = value; });
   }
 
   /* ---------- calendar ---------- */
@@ -68,12 +71,10 @@
     var toT = state.to ? state.to.getTime() : null;
     var endT = end ? end.getTime() : null;
 
-    $("sb-months").querySelectorAll("button").forEach(function (b) {
+    $("sb-days").querySelectorAll("button").forEach(function (b) {
       var t = Number(b.dataset.time);
-      b.classList.toggle("start", t === fromT);
-      b.classList.toggle("end", t === endT);
       b.classList.toggle("in", endT !== null && fromT !== null && t > fromT && t < endT);
-      b.setAttribute("aria-pressed", String(t === fromT || t === toT));
+      b.setAttribute("aria-pressed", String(t === fromT || t === endT));
     });
   }
 
@@ -83,61 +84,40 @@
       state.to = null;
     } else {
       state.to = date;
+      setBarDate("checkin", state.from);
+      setBarDate("checkout", state.to);
+      barPrice();
     }
     clearError();
     update();
   }
 
-  function buildMonth(offset) {
-    var start = new Date(state.month.getFullYear(), state.month.getMonth() + offset, 1);
-    var box = document.createElement("div");
-    box.className = "cal-month";
+  function calendar() {
+    var view = state.month;
+    var diff = (view.getFullYear() - today.getFullYear()) * 12 + view.getMonth() - today.getMonth();
+    $("sb-prev").disabled = diff <= 0;
+    $("sb-next").disabled = diff >= 11;
+    $("sb-month").textContent = view.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
 
-    var title = document.createElement("h4");
-    title.textContent = start.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
-    box.appendChild(title);
+    var box = $("sb-days");
+    box.textContent = "";
+    var blanks = (view.getDay() + 6) % 7; // week starts on Monday
+    for (var i = 0; i < blanks; i++) box.appendChild(document.createElement("span"));
 
-    var week = document.createElement("div");
-    week.className = "cal-week";
-    ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].forEach(function (d) {
-      var s = document.createElement("span");
-      s.textContent = d;
-      week.appendChild(s);
-    });
-    box.appendChild(week);
-
-    var days = document.createElement("div");
-    days.className = "cal-days";
-    var blanks = (start.getDay() + 6) % 7; // week starts on Monday
-    for (var i = 0; i < blanks; i++) days.appendChild(document.createElement("span"));
-
-    var total = new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate();
+    var total = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
     for (var d = 1; d <= total; d++) {
-      (function (day) {
-        var date = new Date(start.getFullYear(), start.getMonth(), day);
+      (function (date) {
         var b = document.createElement("button");
         b.type = "button";
-        b.textContent = String(day);
+        b.textContent = String(date.getDate());
         b.dataset.time = String(date.getTime());
         b.disabled = date < today;
         b.setAttribute("aria-label", longDate(date));
         b.addEventListener("click", function () { pick(date); });
         b.addEventListener("mouseenter", function () { paint(date); });
-        days.appendChild(b);
-      })(d);
+        box.appendChild(b);
+      })(new Date(view.getFullYear(), view.getMonth(), d));
     }
-    box.appendChild(days);
-    return box;
-  }
-
-  function calendar() {
-    var diff = (state.month.getFullYear() - today.getFullYear()) * 12 + state.month.getMonth() - today.getMonth();
-    $("sb-prev").disabled = diff <= 0;
-    $("sb-next").disabled = diff >= 11;
-    var wrap = $("sb-months");
-    wrap.textContent = "";
-    wrap.appendChild(buildMonth(0));
-    $("sb-month").textContent = wrap.querySelector("h4").textContent;
 
     paint();
   }
@@ -147,14 +127,23 @@
     var p = property().dataset;
     $("sb-photo").src = p.img;
     $("sb-photo").alt = p.name;
-    $("sb-from").textContent = shortDate(state.from);
-    $("sb-to").textContent = shortDate(state.to);
-    $("sb-nights").textContent = plural(nights(), "night", "nights");
+    $("sb-side-img").src = p.img;
+    form.querySelectorAll("[data-side]").forEach(function (row) {
+      row.hidden = row.dataset.side !== property().value;
+    });
     var total = amount();
     $("sb-amount").textContent = total ? rupees(total) : "\u2014";
-    $("sb-breakdown").textContent = total
-      ? plural(nights(), "day", "days") + " \u00D7 " + rupees(Number(p.day)) + " per day"
-      : "Pick dates to see the amount.";
+    $("sb-breakdown").textContent = !state.from
+      ? "Pick your check-in date."
+      : !state.to
+        ? "Check-in " + shortDate(state.from) + " \u00B7 now pick check-out"
+        : shortDate(state.from) + " to " + shortDate(state.to) + " \u00B7 " +
+          plural(stayDays(), "day", "days") + " \u00D7 " + rupees(Number(p.day));
+    ["adults", "children"].forEach(function (n) {
+      $("sb-" + n).textContent = count(n);
+      form.querySelector('[data-guest="' + n + '"][data-by="-1"]').disabled = count(n) <= LIMITS[n][0];
+      form.querySelector('[data-guest="' + n + '"][data-by="1"]').disabled = count(n) >= LIMITS[n][1];
+    });
 
     $("sb-recap-img").src = p.img;
     $("sb-recap-name").textContent = p.name;
@@ -164,13 +153,14 @@
     out("property", p.name);
     out("from", state.from ? longDate(state.from) : "");
     out("to", state.to ? longDate(state.to) : "");
-    out("nights", plural(nights(), "night", "nights"));
+    out("days", plural(stayDays(), "day", "days"));
     out("guests", guestsText());
     out("amount", rupees(total));
     out("name", form.elements.name.value.trim());
     out("phone", form.elements.phone.value);
     out("email", form.elements.email.value.trim());
-    form.querySelector("[data-email]").hidden = !form.elements.email.value.trim();
+    form.querySelectorAll("[data-email]").forEach(function (el) { el.hidden = !form.elements.email.value.trim(); });
+    out("rate", plural(stayDays(), "day", "days") + " \u00D7 " + rupees(Number(p.day)) + " per day");
 
     paint();
   }
@@ -196,6 +186,7 @@
   }
   function show(step, moveFocus) {
     state.step = step;
+    form.classList.toggle("is-dates", step === 1);
     steps.forEach(function (el, i) { el.hidden = i !== step; });
     dots.forEach(function (el, i) {
       el.classList.toggle("done", i < step);
@@ -204,7 +195,13 @@
     });
     $("sb-back").hidden = step === 0;
     $("sb-go").hidden = false;
-    $("sb-go").querySelector("span").textContent = step === LAST ? "Confirm & Send" : "Next";
+    $("sb-go").querySelector("span").textContent = step === LAST ? "Proceed to Pay" : "Next";
+    /* leaving the last step cancels a pending letter and brings the summary back */
+    clearTimeout(payTimer);
+    $("sb-go").disabled = false;
+    $("sb-summary").hidden = false;
+    $("sb-letter").hidden = true;
+    $("wiz-h3").textContent = "Booking summary";
     $("sb-letter").classList.remove("sealed");
     $("sb-status").textContent = "";
     clearError();
@@ -228,19 +225,26 @@
     state.month.setMonth(state.month.getMonth() + 1);
     calendar();
   });
-  $("sb-months").addEventListener("mouseleave", function () { paint(); });
-  $("sb-back").addEventListener("click", function () { show(state.step - 1, true); });
+  $("sb-days").addEventListener("mouseleave", function () { paint(); });
+  $("sb-back").addEventListener("click", function () {
+    /* back from the dates step closes the form and lists both properties again */
+    if (state.step === 1) showAll();
+    else show(state.step - 1, true);
+  });
 
   form.addEventListener("input", function (e) {
     var t = e.target;
-    if (t.name === "adults" || t.name === "children") t.value = t.value.replace(/\D/g, "");
     if (t.name === "phone") t.value = t.value.replace(/\D/g, "").slice(0, 10);
     clearError();
     update();
   });
-  /* tapping a number box selects it, so typing replaces the value */
-  ["adults", "children"].forEach(function (n) {
-    form.elements[n].addEventListener("focus", function () { this.select(); });
+  form.querySelectorAll("[data-guest]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = b.dataset.guest;
+      form.elements[n].value = Math.min(LIMITS[n][1], Math.max(LIMITS[n][0], count(n) + Number(b.dataset.by)));
+      clearError();
+      update();
+    });
   });
 
   form.addEventListener("submit", function (event) {
@@ -255,29 +259,137 @@
       show(state.step + 1, true);
       return;
     }
-    $("sb-letter").classList.add("sealed");
-    $("sb-go").hidden = true;
-    $("sb-status").textContent =
-      "Your letter is sealed. Online reservations are not open yet, so it has not been sent and no booking is confirmed.";
+    $("sb-go").disabled = true;
+    $("sb-go").querySelector("span").textContent = "Please wait\u2026";
+    payTimer = setTimeout(function () {
+      $("sb-summary").hidden = true;
+      $("sb-letter").hidden = false;
+      $("sb-letter").classList.add("sealed");
+      $("wiz-h3").textContent = "Your letter";
+      $("wiz-h3").focus({ preventScroll: true });
+      $("sb-go").hidden = true;
+      $("sb-status").textContent =
+        "Your letter is sealed. Online payment is not available yet, so you have not been charged and no booking is confirmed.";
+      scrollToEl(form);
+    }, 3000);
   });
 
-  /* ---------- prefill from the home page (search bar and property cards) ---------- */
-  var query = new URLSearchParams(window.location.search);
-  var wanted = query.get("name") || query.get("type");
-  form.querySelectorAll('input[name="property"]').forEach(function (r) {
-    if (r.value === wanted) r.checked = true;
-  });
-  function fromQuery(key) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(query.get(key) || "");
+  /* ---------- search bar -> property photos -> Book Now -> booking form ---------- */
+  var picks = $("picks"), reserve = $("reserve"), search = $("stay-search");
+
+  function parseDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
     var d = m && new Date(+m[1], +m[2] - 1, +m[3]);
     return d && d >= today ? d : null;
   }
-  var qFrom = fromQuery("checkin"), qTo = fromQuery("checkout");
-  if (qFrom) {
-    state.from = qFrom;
-    state.month = new Date(qFrom.getFullYear(), qFrom.getMonth(), 1);
-    if (qTo && qTo > qFrom) state.to = qTo;
+  function scrollToEl(el) {
+    var header = document.querySelector(".site-header").offsetHeight;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - header - 8;
+    if (window.__lenis) window.__lenis.scrollTo(y);
+    else window.scrollTo({ top: y, behavior: "smooth" });
   }
+  /* both properties show until one is chosen; then only that one */
+  function showPick(key) {
+    if (!picks.querySelector('[data-pick="' + key + '"]')) return false;
+    picks.querySelectorAll("[data-pick]").forEach(function (el) {
+      el.hidden = el.dataset.pick !== key;
+      el.querySelector(".pick-gallery").scrollLeft = 0;
+    });
+    return true;
+  }
+
+  function showAll() {
+    reserve.hidden = true;
+    picks.querySelectorAll("[data-pick]").forEach(function (el) { el.hidden = false; });
+    $("where-input").value = "";
+    $("where-label").textContent = "Choose your property";
+    $("where-field").classList.remove("has-value");
+    scrollToEl(search);
+  }
+
+  function setBarDate(key, d) {
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    $(key).value = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+    $(key + "-text").textContent = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    $(key + "-text").classList.add("filled");
+  }
+  /* total for the chosen dates, shown inside the search bar */
+  function barPrice() {
+    var from = parseDate($("checkin").value), to = parseDate($("checkout").value);
+    var box = $("search-price");
+    box.hidden = !(from && to && to > from);
+    if (box.hidden) return;
+    var days = Math.round((to - from) / 86400000);
+    $("search-days").textContent = plural(days, "day", "days");
+    $("search-total").textContent = rupees(days * Number(property().dataset.day));
+  }
+  /* main.js has stored the dates by the time these run */
+  $("dp-done").addEventListener("click", function () {
+    barPrice();
+    if (reserve.hidden) return;
+    state.from = parseDate($("checkin").value);
+    state.to = parseDate($("checkout").value);
+    state.month = new Date(state.from.getFullYear(), state.from.getMonth(), 1);
+    calendar();
+    update();
+  });
+
+  /* runs after main.js has filled in the dropdown choice */
+  $("where-list").addEventListener("click", function (e) {
+    var option = e.target.closest("li[data-value]");
+    if (!option || !showPick(option.dataset.value)) return;
+    reserve.hidden = true;
+    scrollToEl(search);
+  });
+  search.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var key = $("where-input").value;
+    if (showPick(key)) picks.querySelector('[data-book="' + key + '"]').click();
+    else {
+      e.stopPropagation();
+      setTimeout(function () { $("where-btn").click(); }, 0);
+    }
+  });
+
+  picks.querySelectorAll("[data-book]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var radio = form.querySelector('input[name="property"][value="' + button.dataset.book + '"]');
+      radio.checked = true;
+      showPick(radio.value);
+      $("where-input").value = radio.value;
+      $("where-label").textContent = radio.dataset.name;
+      $("where-field").classList.add("has-value");
+      var from = parseDate($("checkin").value), to = parseDate($("checkout").value);
+      if (from) {
+        state.from = from;
+        state.to = to && to > from ? to : null;
+        state.month = new Date(from.getFullYear(), from.getMonth(), 1);
+        calendar();
+      }
+      reserve.hidden = false;
+      show(1, true);
+    });
+  });
+
+  /* villa changed inside the form: keep the photos and search bar in step */
+  form.addEventListener("change", function (e) {
+    if (e.target.name !== "property") return;
+    showPick(e.target.value);
+    $("where-input").value = e.target.value;
+    $("where-label").textContent = e.target.dataset.name;
+  });
+
+  /* arriving from the home page search bar or a property card */
+  var query = new URLSearchParams(window.location.search);
+  ["checkin", "checkout"].forEach(function (key) {
+    var d = parseDate(query.get(key));
+    if (!d) return;
+    setBarDate(key, d);
+  });
+  barPrice();
+  var wanted = query.get("name") || query.get("type");
+  var wantedOption = Array.prototype.filter.call($("where-list").children, function (li) { return li.dataset.value === wanted; })[0];
+  if (wantedOption) wantedOption.click();
 
   calendar();
   show(0, false);

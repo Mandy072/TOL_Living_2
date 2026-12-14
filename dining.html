@@ -85,7 +85,7 @@
             <li>Sitting</li>
             <li>Day</li>
             <li>Details</li>
-            <li>Confirm</li>
+            <li>Summary</li>
           </ol>
 
           <div class="tb-step" role="group" aria-labelledby="tb-h0">
@@ -160,8 +160,23 @@
           </div>
 
           <div class="tb-step" role="group" aria-labelledby="tb-h3" hidden>
-            <h3 id="tb-h3" tabindex="-1">Your letter</h3>
-            <div class="letter" id="rv-letter">
+            <h3 id="tb-h3" tabindex="-1">Booking summary</h3>
+            <div class="summary" id="rv-summary">
+              <dl>
+              <div><dt>Sitting</dt><dd data-out="sitting"></dd></div>
+              <div><dt>Day</dt><dd data-out="date"></dd></div>
+              <div><dt>Time</dt><dd data-out="hours"></dd></div>
+              <div><dt>Guests</dt><dd data-out="guests"></dd></div>
+              <div><dt>Name</dt><dd data-out="name"></dd></div>
+              <div><dt>Phone</dt><dd data-out="phone"></dd></div>
+              <div data-email hidden><dt>Email</dt><dd data-out="email"></dd></div>
+              </dl>
+              <div class="summary-total">
+                <span>Amount payable<small data-sum="rate"></small></span>
+                <strong data-out="total"></strong>
+              </div>
+            </div>
+            <div class="letter" id="rv-letter" hidden>
               <div class="letter-paper">
                 <p>Dear <mark data-out="name"></mark>,</p>
                 <p>Thank you for choosing to dine with us. Please confirm your reservation of <mark data-out="table"></mark> for <mark data-out="guests"></mark> on <mark data-out="date"></mark>, <mark data-out="time"></mark>.</p>
