@@ -13,6 +13,11 @@
 
   --paper-shadow: 0 12px 35px oklch(0.187 0.035 40.1 / 9%);
 
+  /* Booking engine (Stay + Dining): off-white panels, light grey fields and option boxes */
+  --booking-bg: #fffff0;
+  --booking-field: #f1efe2;
+  --booking-line: #d7d5ce;
+
   /* normal website font, used everywhere except the home hero and Our Philosophy */
   --font-correspondence: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-brand: var(--font-correspondence);

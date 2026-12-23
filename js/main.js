@@ -20,9 +20,9 @@
     });
   }
 
-  // Pages with a full-bleed cover image: header is transparent over it, solid after it
-  if (document.body.classList.contains("has-cover")) {
-    var cover = document.querySelector(".page-cover");
+  // Pages with a full-bleed cover image or home hero: header is transparent over it, solid after it
+  if (document.body.classList.contains("has-cover") || document.body.classList.contains("home")) {
+    var cover = document.querySelector(".page-cover, .brand-hero");
     var bar = document.querySelector(".site-header");
     var syncHeader = function () {
       var limit = (cover ? cover.offsetHeight : 0) - bar.offsetHeight;
@@ -332,6 +332,23 @@
   document.addEventListener('click', function (e) { if (!sheet.contains(e.target)) toggle(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
 })();
+/* ===== Desktop nav: More dropdown (same tab names as the phone tab bar) ===== */
+(function () {
+  var more = document.querySelector('.site-nav .nav-more');
+  if (!more) return;
+  var btn = more.querySelector('.nav-more-btn');
+  var menu = more.querySelector('.nav-more-menu');
+  if (!btn || !menu) return;
+
+  function set(open) {
+    menu.hidden = !open;
+    more.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); set(menu.hidden); });
+  document.addEventListener('click', function (e) { if (!more.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
 /* ---------- Smooth scrolling (Lenis, desktop wheel only) ---------- */
 (function () {
   var s = document.createElement('script');
@@ -396,7 +413,7 @@
 })();
 /* ===== Home Stay and Dining photos: tap / click anywhere opens the booking ===== */
 (function () {
-  document.querySelectorAll('.stay-half, .home .experience-section.dining .experience-photo').forEach(function (card) {
+  document.querySelectorAll('.stay-half').forEach(function (card) {
     var link = card.querySelector('.stay-book');
     if (!link) return;
     card.style.cursor = 'pointer';

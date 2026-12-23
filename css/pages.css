@@ -1,32 +1,22 @@
 /* Page-specific sections */
 
 /* ---------- Home ---------- */
-/* hero sections on every page and Our Philosophy keep the original letter fonts */
+/* hero sections and page intros keep the original letter fonts.
+   Our Philosophy uses the default body font for easy reading; only its heading stays typewriter. */
 .brand-hero,
 .page-cover,
-.page-intro,
-.about-section {
+.page-intro {
   --font-correspondence: var(--font-letter);
   --font-brand: var(--font-script);
   font-family: var(--font-correspondence);
 }
-/* Scroll-driven hero: wordmark first, image opens from the centre as you scroll.
-   --r (reveal), --intro (wordmark opacity) and --t (title opacity) are set by js/hero-scroll.js.
-   Without JS the hero simply shows the finished state. */
+/* Home hero: full-screen photo with the title, shown straight away */
 .brand-hero {
-  --r: 1;
-  --intro: 0;
-  --t: 1;
   position: relative;
 }
 
-.js-hero .brand-hero {
-  height: 260vh;
-}
-
-/* phones/tablets: shorter run, so the intro takes fewer swipes (raise for a slower reveal) */
-@media (max-width: 860px) {
-  .js-hero .brand-hero { height: 170vh; }
+.home .stay-name {
+  font-family: var(--font-correspondence);
 }
 
 .hero-stage {
@@ -39,54 +29,15 @@
   color: var(--background);
 }
 
-.js-hero .hero-stage {
-  position: sticky;
-  top: 0;
-}
-
-.hero-intro {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 26px;
-  padding: 0 4%;
-  color: var(--foreground);
-  text-align: center;
-  opacity: var(--intro);
-  transform: scale(calc(1 + (1 - var(--intro)) * 0.12));
-  will-change: transform, opacity;
-  pointer-events: none;
-}
-
-.hero-intro-logo {
-  width: 64px;
-  height: 64px;
-}
-
-.hero-wordmark {
-  font-family: var(--font-brand);
-  font-weight: 400;
-  font-size: clamp(44px, 9vw, 150px);
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
 .hero-media {
   position: absolute;
   inset: 0;
-  clip-path: inset(calc((1 - var(--r)) * 50%));
-  will-change: clip-path;
 }
 
 .hero-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(calc(1 + (1 - var(--r)) * 0.35));
-  will-change: transform;
 }
 
 .hero-media::after {
@@ -108,8 +59,6 @@
   justify-content: center;
   text-align: center;
   padding: 100px 6% 40px;
-  opacity: var(--t);
-  transform: translateY(calc((1 - var(--t)) * 24px));
 }
 
 .hero-eyebrow {
@@ -125,18 +74,9 @@
   text-shadow: 0 4px 24px oklch(0.187 0.035 40.1 / 40%);
 }
 
-.hero-credit {
-  position: absolute;
-  right: 6%;
-  bottom: 24px;
-  z-index: 1;
-  font-size: 11px;
-  opacity: calc(var(--t) * 0.8);
-}
-
 .hero-tagline {
   font-family: var(--font-brand);
-  font-size: 40px;
+  font-size: 35px;
   font-weight: 400;
   line-height: 1.4;
   margin-top: 22px;
@@ -154,32 +94,39 @@
 .about-section {
   max-width: var(--max-width);
   margin: auto;
-  padding: 110px 6% 110px;
+  padding: 40px 6% 70px;
 }
 
+/* one column, one below another, centred like the example */
 .about-letter {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 90px;
+  grid-template-columns: 1fr;
+  gap: 30px;
   padding: 0 6%;
+  text-align: center;
+  justify-items: center;
 }
 
 .about-letter h2 {
-  font-size: 28px;
-  line-height: 1.6;
+  font-family: var(--font-letter);
+  font-size: 34px;
+  line-height: 1.5;
   font-weight: 400;
-  max-width: 330px;
+  margin: 0;
+}
+
+.letter-copy {
+  max-width: 720px;
 }
 
 .letter-copy p {
-  font-size: 16px;
-  line-height: 1.95;
-  margin-bottom: 20px;
+  font-size: 17px;
+  line-height: 1.75;
+  margin-bottom: 8px;
 }
 
-/* Philosophy buttons use the site font, not the typewriter one */
-.about-section .btn { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
-.about-section .eyebrow { font-size: 13px; }
+.about-section .eyebrow { font-size: 13px; margin-bottom: 14px; }
+.about-section .cta-row { justify-content: center; margin-top: 26px; }
 
 .letter-copy p:last-child {
   margin-bottom: 0;
@@ -189,20 +136,14 @@
 .experience-section {
   max-width: var(--max-width);
   margin: auto;
-  padding: 0 6% 110px;
-}
-
-.experience-topline {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid var(--border);
-  padding: 21px 0 24px;
-  font-size: 14px;
+  padding: 0 6% 40px;
 }
 
 .experience-photo {
   position: relative;
   min-height: 580px;
+  border-radius: 22px;
+  overflow: hidden;
 }
 
 .experience-photo > img {
@@ -210,6 +151,16 @@
   height: 580px;
   display: block;
   object-fit: cover;
+}
+
+/* Home dining card: same card as the two villas, photo and then name + button */
+.dining-card .experience-photo {
+  height: 460px;
+  min-height: 0;
+  border-radius: 0;
+}
+.dining-card .experience-photo > img {
+  height: 100%;
 }
 
 .experience-postcard {

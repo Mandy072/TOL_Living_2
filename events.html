@@ -41,11 +41,16 @@
     </button>
     <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="stay.html">Stay</a>
-      <a href="dining.html">Dining</a>
-      <a href="experiences.html">Experiences</a>
-      <a href="events.html" aria-current="page">Events</a>
-      <a href="contact.html">Contact</a>
+      <a href="stay.html">Book Stay</a>
+      <a href="dining.html">Book Dining</a>
+      <div class="nav-more is-active">
+        <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu">More</button>
+        <div class="nav-more-menu" id="nav-more-menu" hidden>
+          <a href="experiences.html">Experiences</a>
+          <a href="events.html" aria-current="page">Events</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
     </nav>
   </header>
 

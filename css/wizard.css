@@ -5,13 +5,13 @@
   max-width: 620px;
   margin: 44px auto 0;
   padding: 28px;
-  background: var(--background);
-  border: 1px solid var(--border);
+  background: var(--booking-bg);
+  border: 1px solid var(--booking-line);
   box-shadow: var(--paper-shadow);
 }
 .wiz [hidden] { display: none !important; }
 
-.wiz-progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; list-style: none; margin: 0 0 26px; padding: 0; }
+.wiz-progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; list-style: none; margin: 0 0 26px; padding: 0; }
 .wiz-progress li { border-top: 3px solid var(--border); padding-top: 8px; font-size: 11px; color: var(--muted-foreground); text-align: center; }
 .wiz-progress li.done,
 .wiz-progress li[aria-current] { border-color: var(--postal); }
@@ -22,7 +22,7 @@
 .wiz-props { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .wiz-prop { position: relative; cursor: pointer; }
 .wiz-prop input { position: absolute; opacity: 0; }
-.wiz-prop span { display: block; padding: 14px; text-align: center; border: 1px solid var(--border); background: var(--card); transition: background-color .2s, color .2s; }
+.wiz-prop span { display: block; padding: 14px; text-align: center; border: 1px solid var(--booking-line); background: var(--booking-field); transition: background-color .2s, color .2s; }
 .wiz-prop input:checked + span { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
 .wiz-prop input:focus-visible + span { outline: 2px solid var(--ring); outline-offset: 2px; }
 .wiz-photo { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 14px; }
@@ -101,14 +101,10 @@
 }
 
 /* ---------- Booking: details step ---------- */
-.wiz-recap { display: flex; gap: 14px; align-items: center; padding: 12px; background: var(--secondary); border: 1px solid var(--border); }
-.wiz-recap img { width: 92px; height: 72px; object-fit: cover; flex: none; }
-.wiz-recap strong { display: block; font-size: 17px; font-weight: 600; }
-.wiz-recap span { display: block; font-size: 13px; color: var(--muted-foreground); }
 .wiz-lead { margin-top: 20px; font-size: 15px; }
 .wiz .wiz-fields { grid-template-columns: 1fr; margin-top: 12px; gap: 14px; }
 .wiz .wiz-fields .form-field { gap: 6px; font-size: 14px; font-weight: 500; }
-.wiz .wiz-fields input { height: 52px; padding: 0 14px; font-size: 16px; font-weight: 400; background: var(--card); border: 1px solid oklch(0.187 0.035 40.1 / 40%); border-radius: var(--radius); }
+.wiz .wiz-fields input { height: 52px; padding: 0 14px; font-size: 16px; font-weight: 400; background: var(--booking-field); border: 1px solid #c9c7c0; border-radius: var(--radius); }
 .wiz .wiz-fields input:focus { border-color: var(--postal); outline: 2px solid var(--postal); outline-offset: 0; }
 .wiz .wiz-fields input::placeholder { color: var(--muted-foreground); opacity: .7; }
 @media (min-width: 700px) {
@@ -130,8 +126,6 @@
   .wiz .wiz-fields { gap: 8px; margin-top: 8px; }
   .wiz .wiz-fields .form-field { gap: 4px; }
   .wiz .wiz-fields input { height: 46px; min-height: 46px; }
-  .wiz-recap { padding: 8px 10px; }
-  .wiz-recap img { width: 76px; height: 58px; }
   .wiz-lead { margin-top: 10px; }
 }
 
@@ -153,12 +147,12 @@
 
 /* ---------- Date step: same layout as the Dining reservation (base styles: table.css) ---------- */
 .wiz .tb-side { display: none; }
-.wiz.is-dates { display: grid; grid-template-columns: 340px minmax(0, 1fr); max-width: 960px; padding: 0; background: var(--card); border-radius: 14px; overflow: hidden; }
+.wiz.is-dates { display: grid; grid-template-columns: 340px minmax(0, 1fr); max-width: 960px; padding: 0; background: var(--booking-bg); border-radius: 14px; overflow: hidden; }
 .wiz.is-dates .tb-side { display: flex; }
 .wiz.is-dates .wiz-main { display: flex; flex-direction: column; min-width: 0; min-height: 500px; padding: 24px 28px; }
 .wiz.is-dates .wiz-progress { gap: 6px; margin-bottom: 22px; }
 .wiz.is-dates .wiz-progress li { font-size: 12px; text-align: left; }
-.wiz .tb-days button.in { background: color-mix(in oklch, var(--foreground) 18%, var(--card)); }
+.wiz .tb-days button.in { background: color-mix(in oklch, var(--foreground) 18%, var(--booking-field)); }
 .wiz .tb-guests { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .wiz-guest { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .wiz-guest .tb-note { font-size: 12px; }

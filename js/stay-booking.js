@@ -9,7 +9,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var steps = form.querySelectorAll(".wiz-step");
   var dots = form.querySelectorAll(".wiz-progress li");
-  var LAST = steps.length - 1;
+  var PAY = steps.length - 1; /* letter screen, shown after payment */
+  var LAST = PAY - 1; /* details step: the last step before payment */
   var LIMITS = { adults: [1, 8], children: [0, 6] };
 
   var payTimer;
@@ -145,11 +146,6 @@
       form.querySelector('[data-guest="' + n + '"][data-by="1"]').disabled = count(n) >= LIMITS[n][1];
     });
 
-    $("sb-recap-img").src = p.img;
-    $("sb-recap-name").textContent = p.name;
-    $("sb-recap-dates").textContent = shortDate(state.from) + " to " + shortDate(state.to) + " \u00B7 " + guestsText();
-    $("sb-recap-amount").textContent = rupees(total);
-
     out("property", p.name);
     out("from", state.from ? longDate(state.from) : "");
     out("to", state.to ? longDate(state.to) : "");
@@ -193,17 +189,16 @@
       if (i === step) el.setAttribute("aria-current", "step");
       else el.removeAttribute("aria-current");
     });
-    $("sb-back").hidden = step === 0;
-    $("sb-go").hidden = false;
-    $("sb-go").querySelector("span").textContent = step === LAST ? "Proceed to Pay" : "Next";
-    /* leaving the last step cancels a pending letter and brings the summary back */
-    clearTimeout(payTimer);
-    $("sb-go").disabled = false;
-    $("sb-summary").hidden = false;
-    $("sb-letter").hidden = true;
-    $("wiz-h3").textContent = "Booking summary";
-    $("sb-letter").classList.remove("sealed");
-    $("sb-status").textContent = "";
+    var paying = step === PAY;
+    $("sb-back").hidden = step === 0 || paying;
+    $("sb-go").hidden = paying;
+    if (!paying) {
+      /* leaving the details step cancels a pending payment */
+      clearTimeout(payTimer);
+      $("sb-go").disabled = false;
+      $("sb-go").querySelector("span").textContent = step === LAST ? "Proceed to Pay" : "Next";
+      $("sb-status").textContent = "";
+    }
     clearError();
     update();
 
@@ -249,6 +244,7 @@
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (state.step === PAY) return;
     var error = problem(state.step);
     if (error) {
       $("sb-error").textContent = error;
@@ -259,18 +255,15 @@
       show(state.step + 1, true);
       return;
     }
+    /* details are valid: go straight to payment */
     $("sb-go").disabled = true;
     $("sb-go").querySelector("span").textContent = "Please wait\u2026";
     payTimer = setTimeout(function () {
-      $("sb-summary").hidden = true;
-      $("sb-letter").hidden = false;
+      show(PAY, true);
       $("sb-letter").classList.add("sealed");
-      $("wiz-h3").textContent = "Your letter";
-      $("wiz-h3").focus({ preventScroll: true });
       $("sb-go").hidden = true;
       $("sb-status").textContent =
         "Your letter is sealed. Online payment is not available yet, so you have not been charged and no booking is confirmed.";
-      scrollToEl(form);
     }, 3000);
   });
 

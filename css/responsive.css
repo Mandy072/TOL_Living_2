@@ -3,14 +3,16 @@
 /* ---------- Tablet / small laptop ---------- */
 @media (max-width: 800px) {
   .site-header { height: 84px; padding: 0 6%; }
-  .header-brand .brand-script { font-size: 29px; }
-  .header-logo { width: 36px; height: 36px; }
+  .header-brand .brand-script { font-size: 36px; }
+  .header-logo { width: 48px; height: 48px; }
   .site-nav { gap: 22px; }
-  .site-nav a { font-size: 15px; }
+  .site-nav a,
+  .site-nav .nav-more-btn { font-size: 15px; }
 
-  :is(.home, .has-cover) .site-nav a { font-size: 19px; }
+  :is(.home, .has-cover) .site-nav a,
+  :is(.home, .has-cover) .nav-more-btn { font-size: 19px; }
   .brand-hero h1 { font-size: 110px; }
-  .hero-tagline { font-size: 32px; }
+  .hero-tagline { font-size: 27px; }
   .about-section { padding-top: 80px; }
 
   .about-letter { gap: 35px; padding: 0; }
@@ -51,15 +53,15 @@
   }
   .site-nav.open { display: flex; }
 
+  /* inside the phone dropdown: no floating panel */
+  .site-nav .nav-more-menu { position: static; min-width: 0; padding: 0; border: 0; box-shadow: none; }
+
   :is(.home, .has-cover) .site-nav a { color: var(--foreground); text-shadow: none; font-size: 20px; }
   :is(.home, .has-cover) .site-nav a::after { background: var(--postal); }
   :is(.home, .has-cover) .site-header[data-state] .site-nav a { text-shadow: none; }
   .brand-hero h1 { font-size: 84px; }
-  .hero-tagline { font-size: 26px; margin-top: 16px; }
+  .hero-tagline { font-size: 21px; margin-top: 16px; }
   .hero-eyebrow { font-size: 10px; }
-  .hero-wordmark { font-size: 21vw; white-space: normal; }
-  .hero-wordmark span { display: block; }
-  .hero-intro { gap: 20px; }
   .btn { padding: 0 18px; gap: 17px; font-size: 12px; }
   .cta-row { gap: 10px; }
   .photo-caption { font-size: 9px; }
@@ -69,7 +71,7 @@
   .about-letter h2 { max-width: 100%; font-size: 25px; margin-bottom: 10px; }
   .letter-copy p { font-size: 15px; }
 
-  .experience-section { padding-bottom: 65px; }
+  .experience-section { padding-bottom: 32px; }
   .experience-photo { min-height: auto; height: auto; padding-bottom: 0; }
   .experience-photo > img { min-height: 0; height: 310px; }
   .experience-postcard,

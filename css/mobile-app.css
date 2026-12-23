@@ -37,8 +37,8 @@
     height: calc(60px + env(safe-area-inset-top));
     padding: env(safe-area-inset-top) 5% 0;
   }
-  .header-brand .brand-script { font-size: 28px; }
-  .header-logo { width: 34px; height: 34px; }
+  .header-brand .brand-script { font-size: 34px; }
+  .header-logo { width: 44px; height: 44px; }
 
   /* ---------- Bottom tab bar ---------- */
   .tabbar {
@@ -190,11 +190,14 @@
 @media (max-width: 860px) {
   .experience-section.dining .experience-photo {
     position: relative !important;
-    aspect-ratio: 4 / 3.3;
+    aspect-ratio: 4 / 4.2;
     min-height: 0 !important;
     height: auto !important;
     overflow: hidden;
   }
+
+  /* Keep the mobile hero focused on the TOL Living wordmark. */
+  .hero-eyebrow { display: none; }
   .experience-section.dining .experience-photo > img {
     position: absolute !important;
     inset: 0;

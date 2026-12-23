@@ -42,11 +42,16 @@
     </button>
     <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="stay.html">Stay</a>
-      <a href="dining.html" aria-current="page">Dining</a>
-      <a href="experiences.html">Experiences</a>
-      <a href="events.html">Events</a>
-      <a href="contact.html">Contact</a>
+      <a href="stay.html">Book Stay</a>
+      <a href="dining.html" aria-current="page">Book Dining</a>
+      <div class="nav-more">
+        <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu">More</button>
+        <div class="nav-more-menu" id="nav-more-menu" hidden>
+          <a href="experiences.html">Experiences</a>
+          <a href="events.html">Events</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
     </nav>
   </header>
 
@@ -65,27 +70,15 @@
     <section class="reserve tb" id="reserve">
       <div class="reserve-head">
         <h2>Reserve your table</h2>
-        <p>Brunch and sundowners, every Saturday and Sunday. Reservations are not open on this website yet, so nothing is sent or booked.</p>
+        <p>Brunch and sundowners, every Saturday and Sunday.</p>
       </div>
 
       <form class="tb-box" id="rv-form" novalidate>
-        <!-- Fixed price card. Keep these rates the same as data-price on the sittings. -->
-        <aside class="tb-side" aria-label="Charges per person">
-          <img src="assets/images/tol-dining.webp" alt="Dining table overlooking the forest">
-          <dl>
-            <div><dt>Brunch<small>Sat &amp; Sun, 11:00 am – 2:00 pm</small></dt><dd>₹1,500<small>per person</small></dd></div>
-            <div><dt>Sundowners<small>Sat &amp; Sun, 4:00 pm – 8:00 pm</small></dt><dd>₹1,200<small>per person</small></dd></div>
-            <div><dt>Weekday Eats<small>Mon – Fri</small></dt><dd>On request</dd></div>
-          </dl>
-          <p>Indicative charges.</p>
-        </aside>
-
         <div class="tb-main">
           <ol class="tb-progress" aria-label="Reservation steps">
             <li>Sitting</li>
             <li>Day</li>
             <li>Details</li>
-            <li>Summary</li>
           </ol>
 
           <div class="tb-step" role="group" aria-labelledby="tb-h0">
@@ -141,14 +134,27 @@
 
           <div class="tb-step" role="group" aria-labelledby="tb-h2" hidden>
             <h3 id="tb-h2" tabindex="-1">Your details</h3>
-            <p class="tb-line"></p>
+            <div class="pay-summary" id="rv-summary" aria-label="Your selection">
+              <div class="pay-summary-grid">
+                <div><span>Sitting</span><strong data-out="sitting"></strong></div>
+                <div><span>Guests</span><strong data-out="guests"></strong></div>
+                <div><span>Day</span><strong data-out="date"></strong></div>
+                <div><span>Time</span><strong data-out="hours"></strong></div>
+              </div>
+              <div class="pay-summary-total">
+                <span>Amount payable<small data-sum="rate"></small></span>
+                <strong data-sum="total"></strong>
+              </div>
+            </div>
+            <p class="wiz-lead">Who should we write back to?</p>
+            <div class="tb-fields">
             <label class="tb-field">
-              Your name
+              Your name *
               <input name="name" autocomplete="name" placeholder="Full name">
               <small id="tb-err-name"></small>
             </label>
             <label class="tb-field">
-              Phone number
+              Phone number *
               <input type="tel" name="phone" autocomplete="tel" maxlength="25" placeholder="10-digit mobile number">
               <small id="tb-err-phone"></small>
             </label>
@@ -157,26 +163,12 @@
               <input type="email" name="email" autocomplete="email" placeholder="you@example.com">
               <small id="tb-err-email"></small>
             </label>
+            </div>
           </div>
 
           <div class="tb-step" role="group" aria-labelledby="tb-h3" hidden>
-            <h3 id="tb-h3" tabindex="-1">Booking summary</h3>
-            <div class="summary" id="rv-summary">
-              <dl>
-              <div><dt>Sitting</dt><dd data-out="sitting"></dd></div>
-              <div><dt>Day</dt><dd data-out="date"></dd></div>
-              <div><dt>Time</dt><dd data-out="hours"></dd></div>
-              <div><dt>Guests</dt><dd data-out="guests"></dd></div>
-              <div><dt>Name</dt><dd data-out="name"></dd></div>
-              <div><dt>Phone</dt><dd data-out="phone"></dd></div>
-              <div data-email hidden><dt>Email</dt><dd data-out="email"></dd></div>
-              </dl>
-              <div class="summary-total">
-                <span>Amount payable<small data-sum="rate"></small></span>
-                <strong data-out="total"></strong>
-              </div>
-            </div>
-            <div class="letter" id="rv-letter" hidden>
+            <h3 id="tb-h3" tabindex="-1">Your letter</h3>
+            <div class="letter" id="rv-letter">
               <div class="letter-paper">
                 <p>Dear <mark data-out="name"></mark>,</p>
                 <p>Thank you for choosing to dine with us. Please confirm your reservation of <mark data-out="table"></mark> for <mark data-out="guests"></mark> on <mark data-out="date"></mark>, <mark data-out="time"></mark>.</p>
@@ -192,7 +184,7 @@
           <p class="tb-error" id="rv-error" role="alert" hidden></p>
           <div class="tb-actions">
             <button type="button" class="btn btn-paper" id="rv-back" hidden>Back</button>
-            <button type="submit" class="btn btn-correspondence" id="rv-go"><span>Next</span> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="submit" class="btn btn-correspondence" id="rv-go"><span>Next</span> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
           </div>
           <p class="tb-status" id="rv-status" role="status"></p>
         </div>
@@ -220,14 +212,6 @@
       </article>
     </section>
 
-    <section class="dn-closing">
-      <img src="assets/images/tol-nature.webp" alt="" loading="lazy">
-      <div class="dn-closing-copy">
-        <div class="eyebrow">Come as you are. Leave with a story.</div>
-        <h2 class="brand-script">Pull up a chair. Stay a while.</h2>
-        <a class="btn btn-light" href="contact.html">Enquire about your stay <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-      </div>
-    </section>
   </main>
   <footer class="site-footer">
     <div class="footer-top">

@@ -38,21 +38,22 @@
     </button>
     <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
       <a href="index.html" aria-current="page">Home</a>
-      <a href="stay.html">Stay</a>
-      <a href="dining.html">Dining</a>
-      <a href="experiences.html">Experiences</a>
-      <a href="events.html">Events</a>
-      <a href="contact.html">Contact</a>
+      <a href="stay.html">Book Stay</a>
+      <a href="dining.html">Book Dining</a>
+      <div class="nav-more">
+        <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu">More</button>
+        <div class="nav-more-menu" id="nav-more-menu" hidden>
+          <a href="experiences.html">Experiences</a>
+          <a href="events.html">Events</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
     </nav>
   </header>
 
   <main>
-    <section class="brand-hero" id="hero-scroll">
+    <section class="brand-hero">
       <div class="hero-stage">
-        <div class="hero-intro">
-          <img class="hero-intro-logo" src="assets/images/tol-logo.png" alt="TOL Living eye logo">
-          <p class="hero-wordmark"><span>The Open</span> <span>Letter</span> <span>Living</span></p>
-        </div>
         <div class="hero-media">
           <img class="hero-image" src="assets/images/tol-nature.webp" alt="Illustrative view of morning mist rolling over forested hills">
         </div>
@@ -110,43 +111,44 @@
 
     <!-- ===== Stay (two properties, each a carousel) ===== -->
     <section class="experience-section stay stay-duo-section">
-      <div class="experience-topline">
-        <span>01 / Stay</span>
-        <span>The Open Letter Living</span>
-      </div>
-
       <div class="stay-duo">
 
-        <!-- Property A -->
+        <!-- Villa 1 -->
         <article class="stay-half" data-stay-carousel>
-            <span class="stay-label">Property 1</span>
-          <div class="stay-track">
-            <!-- TODO: replace these images with Property A photos -->
-            <div class="stay-slide"><img src="assets/images/tol-stay.webp" alt="Example Property A, view 1" loading="lazy"></div>
-            <div class="stay-slide"><img src="assets/images/tol-nature.webp" alt="Example Property A, view 2" loading="lazy"></div>
-            <div class="stay-slide"><img src="assets/images/tol-dining.webp" alt="Example Property A, view 3" loading="lazy"></div>
+          <div class="stay-media">
+            <div class="stay-track">
+              <!-- TODO: replace these images with Villa 1 photos -->
+              <div class="stay-slide"><img src="assets/images/tol-stay.webp" alt="Example Property A, view 1" loading="lazy"></div>
+              <div class="stay-slide"><img src="assets/images/tol-nature.webp" alt="Example Property A, view 2" loading="lazy"></div>
+              <div class="stay-slide"><img src="assets/images/tol-dining.webp" alt="Example Property A, view 3" loading="lazy"></div>
+            </div>
+            <button type="button" class="stay-arrow prev" aria-label="Previous photo">‹</button>
+            <button type="button" class="stay-arrow next" aria-label="Next photo">›</button>
+            <div class="stay-dots" aria-hidden="true"></div>
           </div>
-          <button type="button" class="stay-arrow prev" aria-label="Previous photo">‹</button>
-          <button type="button" class="stay-arrow next" aria-label="Next photo">›</button>
-          <div class="stay-dots" aria-hidden="true"></div>
-
-          <a href="stay.html?type=property&name=property-a" class="btn stay-book">Book Now <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <div class="stay-info">
+            <h3 class="stay-name">Villa 1</h3>
+            <a href="stay.html?type=property&name=property-a" class="btn stay-book">Book Now <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
         </article>
 
-        <!-- Property B -->
+        <!-- Villa 2 -->
         <article class="stay-half" data-stay-carousel>
-          <span class="stay-label">Property 2</span>
-          <div class="stay-track">
-            <!-- TODO: replace these images with Property B photos -->
-            <div class="stay-slide"><img src="assets/images/tol-nature.webp" alt="Example Property B, view 1" loading="lazy"></div>
-            <div class="stay-slide"><img src="assets/images/tol-stay.webp" alt="Example Property B, view 2" loading="lazy"></div>
-            <div class="stay-slide"><img src="assets/images/tol-dining.webp" alt="Example Property B, view 3" loading="lazy"></div>
+          <div class="stay-media">
+            <div class="stay-track">
+              <!-- TODO: replace these images with Villa 2 photos -->
+              <div class="stay-slide"><img src="assets/images/tol-nature.webp" alt="Example Property B, view 1" loading="lazy"></div>
+              <div class="stay-slide"><img src="assets/images/tol-stay.webp" alt="Example Property B, view 2" loading="lazy"></div>
+              <div class="stay-slide"><img src="assets/images/tol-dining.webp" alt="Example Property B, view 3" loading="lazy"></div>
+            </div>
+            <button type="button" class="stay-arrow prev" aria-label="Previous photo">‹</button>
+            <button type="button" class="stay-arrow next" aria-label="Next photo">›</button>
+            <div class="stay-dots" aria-hidden="true"></div>
           </div>
-          <button type="button" class="stay-arrow prev" aria-label="Previous photo">‹</button>
-          <button type="button" class="stay-arrow next" aria-label="Next photo">›</button>
-          <div class="stay-dots" aria-hidden="true"></div>
-
-          <a href="stay.html?type=property&name=property-b" class="btn stay-book">Book Now <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <div class="stay-info">
+            <h3 class="stay-name">Villa 2</h3>
+            <a href="stay.html?type=property&name=property-b" class="btn stay-book">Book Now <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
         </article>
 
       </div>
@@ -159,9 +161,9 @@
           <h2>Every destination becomes an open letter waiting to be written.</h2>
         </div>
         <div class="letter-copy">
-          <p>At TOL Living, we believe the most meaningful experiences begin when you pause long enough to truly see the world around you.</p>
-          <p>Our symbol is an eye not just an eye that looks, but an eye that witnesses.</p>
-          <p>At TOL Living, we want to bring back the art of writing letters. Because sometimes, a handwritten letter says what a text message never can.</p>
+          <p>We believe the best moments begin when you slow down and truly see the world.</p>
+          <p>Our symbol is an eye. It does not just look. It witnesses.</p>
+          <p>We bring back letter writing, because a handwritten note says what a text never can.</p>
           <div class="cta-row">
             <a href="stay.html" class="btn btn-correspondence">Book a Stay <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
             <a href="dining.html" class="btn btn-paper">Book Dining <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
@@ -172,24 +174,20 @@
 
     <!-- ===== Dining ===== -->
     <section class="experience-section dining">
-      <div class="experience-topline">
-        <span>02 / Dining</span>
-        <span>The Open Letter Living</span>
-      </div>
-      <div class="experience-photo">
-        <img src="assets/images/tol-dining.webp" alt="Illustrative dining table overlooking the forest" loading="lazy">
-        <a href="dining.html" class="btn stay-book">Book Dining <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-      </div>
+      <article class="stay-half dining-card">
+        <div class="experience-photo">
+          <img src="assets/images/tol-dining.webp" alt="Illustrative dining table overlooking the forest" loading="lazy">
+        </div>
+        <div class="stay-info">
+          <h3 class="stay-name">Dining</h3>
+          <a href="dining.html" class="btn stay-book">Book Dining <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
+      </article>
     </section>
 
     <!-- ===== Initiatives / Experiences (blog-style cards) ===== -->
     <section class="init-section">
       <div class="init-inner">
-        <div class="experience-topline">
-          <span>03 / Initiatives &amp; Experiences</span>
-          <span>The Open Letter Living</span>
-        </div>
-
         <div class="init-head">
           <h2>Stories worth writing home about.</h2>
           <p>Small initiatives and experiences, each one a letter from the places we love.</p>
@@ -398,6 +396,5 @@
   </div>
 
   <script src="js/main.js"></script>
-  <script src="js/hero-scroll.js"></script>
 </body>
 </html>

@@ -237,7 +237,11 @@
 
 /* ===== Stay: two property carousels ===== */
 .stay-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
-.stay-half { position: relative; aspect-ratio: 4 / 3.3; overflow: hidden; background: #e9dfc8; }
+.stay-half { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: #fffaf0; border: 1px solid rgba(60,45,25,.12); box-shadow: 0 8px 22px rgba(40,30,15,.08); }
+.stay-media { position: relative; aspect-ratio: 4 / 3.3; overflow: hidden; border-radius: 22px; background: #e9dfc8; }
+/* villa name + Book Now below the photo, bottom left */
+.stay-info { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 22px 22px; background: #fffaf0; }
+.stay-name { margin: 0; font-family: var(--font-script); font-weight: 500; font-size: 34px; line-height: 1.1; color: #2a2218; }
 .stay-track {
   display: flex; height: 100%; overflow-x: auto;
   scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -284,7 +288,7 @@
 }
 
 /* ===== Initiatives / Experiences cards ===== */
-.init-section { padding: 72px clamp(16px, 4vw, 56px) 24px; }
+.init-section { padding: 24px clamp(16px, 4vw, 56px) 24px; }
 .init-inner { max-width: 1210px; margin: 0 auto; }
 .init-head { margin: 28px 0 32px; max-width: 640px; }
 .init-head h2 { margin: 0 0 10px; font-family: var(--font-correspondence); font-weight: 400; font-size: clamp(28px, calc(3.4vw + 2px), 40px); line-height: 1.25; color: #2a2218; }
@@ -423,28 +427,6 @@ body.dp-lock { overflow: hidden; }
   .dp-overlay { align-items: center; }
   .dp-sheet { width: min(480px, 92vw); border-radius: 20px; max-height: 90vh; }
 }
-/* Property 1 / Property 2 tag, top-left of each stay card */
-.stay-label {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 3;
-  padding: 7px 14px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--paper-shadow);
-  font-size: 11px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--foreground);
-  transform: rotate(-2deg);
-  pointer-events: none;
-}
-
-@media (max-width: 640px) {
-  
-  .stay-label { top: 10px; left: 10px; padding: 5px 10px; font-size: 9px; }
-}
 /* Logo blink */
 .blink-logo { position: relative; display: inline-block; line-height: 0; isolation: isolate; transform-origin: center; transition: transform .12s ease-in; }
 .blink-logo.is-closed { transform: scaleY(.08); }
@@ -460,6 +442,20 @@ body.dp-lock { overflow: hidden; }
 .home .stay-book:hover { background: #8a2f2f; color: #fdf6e6; }
 @media (max-width: 640px) {
   .home .stay-book { right: 10px; bottom: 10px; min-height: 44px; padding: 0 18px; font-size: 15px; }
+}
+
+/* Stay cards: Book Now sits under the villa name, not on the photo */
+.home .stay-info .stay-book {
+  position: static; right: auto; bottom: auto; z-index: auto;
+  min-height: 46px; padding: 0 22px;
+  background: #1f1a14; color: #f8f1e0; font-weight: 600;
+  box-shadow: 0 4px 10px rgba(31,26,20,.3);
+}
+.home .stay-info .stay-book:hover { background: #8a2f2f; color: #fdf6e6; }
+@media (max-width: 640px) {
+  .stay-info { padding: 14px 16px 18px; gap: 10px; }
+  .stay-name { font-size: 30px; }
+  .home .stay-info .stay-book { min-height: 44px; padding: 0 18px; font-size: 15px; }
 }
 
 .home .experience-section.dining .experience-photo { position: relative; cursor: pointer; }

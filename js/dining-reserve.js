@@ -9,7 +9,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var steps = form.querySelectorAll(".tb-step");
   var dots = form.querySelectorAll(".tb-progress li");
-  var LAST = steps.length - 1;
+  var PAY = steps.length - 1; /* letter screen, shown after payment */
+  var LAST = PAY - 1; /* details step: the last step before payment */
   var MONTHS_AHEAD = 6, MAX_GUESTS = 12;
 
   var payTimer;
@@ -93,9 +94,6 @@
     put("data-out", "sitting", s ? s.dataset.label : "");
     put("data-out", "hours", s ? s.dataset.time : "");
 
-    form.querySelector(".tb-line").textContent =
-      (s ? s.dataset.label : "") + " \u00B7 " + (state.date ? longDate(state.date) : "") + " \u00B7 " + guestsText() + " \u00B7 " + total;
-
     $("tb-count").textContent = state.guests;
     form.querySelector('[data-step="-1"]').disabled = state.guests <= 1;
     form.querySelector('[data-step="1"]').disabled = state.guests >= MAX_GUESTS;
@@ -147,17 +145,16 @@
       if (i === step) el.setAttribute("aria-current", "step");
       else el.removeAttribute("aria-current");
     });
-    $("rv-back").hidden = step === 0;
-    $("rv-go").hidden = false;
-    $("rv-go").querySelector("span").textContent = step === LAST ? "Proceed to Pay" : "Next";
-    /* leaving the last step cancels a pending letter and brings the summary back */
-    clearTimeout(payTimer);
-    $("rv-go").disabled = false;
-    $("rv-summary").hidden = false;
-    $("rv-letter").hidden = true;
-    $("tb-h3").textContent = "Booking summary";
-    $("rv-letter").classList.remove("sealed");
-    $("rv-status").textContent = "";
+    var paying = step === PAY;
+    $("rv-back").hidden = step === 0 || paying;
+    $("rv-go").hidden = paying;
+    if (!paying) {
+      /* leaving the details step cancels a pending payment */
+      clearTimeout(payTimer);
+      $("rv-go").disabled = false;
+      $("rv-go").querySelector("span").textContent = step === LAST ? "Proceed to Pay" : "Next";
+      $("rv-status").textContent = "";
+    }
     clearErrors();
     update();
 
@@ -200,19 +197,18 @@
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (state.step === PAY) return;
     if (!valid(state.step)) return;
     if (state.step < LAST) {
       show(state.step + 1, true);
       return;
     }
+    /* details are valid: go straight to payment */
     $("rv-go").disabled = true;
     $("rv-go").querySelector("span").textContent = "Please wait\u2026";
     payTimer = setTimeout(function () {
-      $("rv-summary").hidden = true;
-      $("rv-letter").hidden = false;
+      show(PAY, true);
       $("rv-letter").classList.add("sealed");
-      $("tb-h3").textContent = "Your letter";
-      $("tb-h3").focus({ preventScroll: true });
       $("rv-go").hidden = true;
       $("rv-status").textContent =
         "Your letter is sealed. Online payment is not available yet, so you have not been charged and no table is booked.";
